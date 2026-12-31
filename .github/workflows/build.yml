@@ -1,0 +1,23 @@
+name: Compila aggiornamento Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - run: |
+          mkdir -p res/drawable-nodpi
+          echo 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=' | base64 -d > res/drawable-nodpi/icon.png
+          bash build.sh
+          sha256sum out/base.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base-android
+          path: out/base.apk
+          if-no-files-found: error
