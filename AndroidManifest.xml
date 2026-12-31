@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="it.longo.infinitedemom1test" android:versionCode="129" android:versionName="1.8.7">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+<uses-permission android:name="android.permission.VIBRATE"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+<application android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@drawable/icon" android:label="Crazy Shredder Test" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:hardwareAccelerated="true">
+<activity android:name="it.longo.infinitedemolition.Game" android:exported="true" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity><provider android:name="it.longo.infinitedemolition.UpdateFile" android:authorities="it.longo.infinitedemom1test.updates" android:exported="false" android:grantUriPermissions="true"/></application></manifest>
