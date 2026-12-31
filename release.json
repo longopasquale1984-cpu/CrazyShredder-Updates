@@ -1,6 +1,6 @@
 {
   "version": "1.8.13",
-  "notes": "Fondale marino: balena che raccoglie i detriti sospesi, polpo saldatore che riscalda la lama, raffreddamento sottomarino della lama, effetti acquatici e geometra subacqueo. Mantiene le correzioni di stabilità dei detriti della 1.8.12 e l'aggiornamento automatico.",
+  "notes": "Fondale marino: balena che raccoglie i detriti sospesi, polpo saldatore che riscalda la lama, raffreddamento sottomarino della lama, effetti acquatici e geometra subacqueo. Mantiene le correzioni di stabilità dei detriti della 1.8.12 e l'aggiornamento automatico. Disponibile con aggiornamento automatico dalla versione 1.8.12.",
   "sha256": "4de261626b2b6442a906e1b6812b4ec1800127e5ebcd102a2785c5e2abad4783",
   "patch_base_version": "1.8.12",
   "base_sha256": "164bb6bc1165d9a0e5e6bcc9f6372d6c21f7f4d48a27c854eed5807bca1cf843",
