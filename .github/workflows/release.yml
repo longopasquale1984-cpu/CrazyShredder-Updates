@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: crazy-shredder-release
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -16,16 +19,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -er '.parts[]' release.json | while read -r part; do
-            [[ "$part" =~ ^[0-9a-f]{40}$ ]]
-            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$part" --jq .content | base64 -d
-          done > CrazyShredder.apk
-          echo "$(jq -r .sha256 release.json)  CrazyShredder.apk" | sha256sum -c -
-          B="$ANDROID_HOME/build-tools/36.0.0"
-          "$B/apksigner" verify --print-certs CrazyShredder.apk > cert.txt
-          grep -F 'certificate SHA-256 digest: 449759451816c9e2c0b46dcd0b158c207c3d9c733e7c572ea8fc589b91cf0927' cert.txt
           version=$(jq -er .version release.json)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if jq -e 'has("delta")' release.json >/dev/null; then
+            base_tag=$(jq -er .delta.base_tag release.json)
+            base_sha=$(jq -er .delta.base_sha256 release.json)
+            patch=$(jq -er .delta.patch release.json)
+            target_sha=$(jq -er .sha256 release.json)
+            [[ "$base_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            [[ "$patch" =~ ^patches/[A-Za-z0-9._-]+\.b64$ ]]
+            [[ "$base_sha" =~ ^[0-9a-f]{64}$ && "$target_sha" =~ ^[0-9a-f]{64}$ ]]
+            mkdir -p .base
+            gh release download "$base_tag" --repo "$GITHUB_REPOSITORY" --pattern 'CrazyShredder.apk' --dir .base
+            python3 scripts/reconstruct.py .base/CrazyShredder.apk "$patch" CrazyShredder.apk "$base_sha" "$target_sha"
+          else
+            jq -er '.parts[]' release.json | while read -r part; do
+              [[ "$part" =~ ^[0-9a-f]{40}$ ]]
+              gh api "repos/$GITHUB_REPOSITORY/git/blobs/$part" --jq .content | base64 -d
+            done > CrazyShredder.apk
+          fi
+          echo "$(jq -er .sha256 release.json)  CrazyShredder.apk" | sha256sum -c -
+          B="$ANDROID_HOME/build-tools/36.0.0"
+          "$B/apksigner" verify --print-certs CrazyShredder.apk > cert.txt
+          grep -Fi 'certificate SHA-256 digest: 011dbe930a972a673ef7a45cd49f7a5cfbb5930b1b5ae98759b6a007d6d48152' cert.txt
           "$B/aapt" dump badging CrazyShredder.apk > info.txt
           grep -F "package: name='it.longo.infinitedemom1test'" info.txt | grep -F "versionName='$version'"
           jq -r .notes release.json > notes.txt
