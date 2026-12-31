@@ -1,8 +1,8 @@
 {
-  "version": "1.8.12",
-  "notes": "Correzione installazione su Android: risorse ZIP allineate correttamente. Include la stabilizzazione dei detriti e le ottimizzazioni contro i rallentamenti. Firmato con la stessa nuova chiave delle versioni 1.8.10 e 1.8.11 TEST.",
-  "sha256": "164bb6bc1165d9a0e5e6bcc9f6372d6c21f7f4d48a27c854eed5807bca1cf843",
-  "patch_base_version": "1.8.11",
-  "base_sha256": "ee7e7787c9cf6f3c3bcd9c57f873c67c7ec1b29d22c5849072416ad2041dced2",
-  "patch_file": "patches/1812.delta.b64"
+  "version": "1.8.13",
+  "notes": "Fondale marino: balena che raccoglie i detriti sospesi, polpo saldatore che riscalda la lama, raffreddamento sottomarino della lama, effetti acquatici e geometra subacqueo. Mantiene le correzioni di stabilità dei detriti della 1.8.12 e l'aggiornamento automatico.",
+  "sha256": "4de261626b2b6442a906e1b6812b4ec1800127e5ebcd102a2785c5e2abad4783",
+  "patch_base_version": "1.8.12",
+  "base_sha256": "164bb6bc1165d9a0e5e6bcc9f6372d6c21f7f4d48a27c854eed5807bca1cf843",
+  "patch_file": "patches/1813.delta.b64"
 }
