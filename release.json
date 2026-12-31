@@ -1,0 +1,23 @@
+{
+  "version": "1.8.7",
+  "notes": "Controllo degli aggiornamenti all’avvio, download con indicatore di avanzamento e verifica della firma. Puoi scegliere «Più tardi» e continuare a giocare offline. Per passare dalla 1.8.6 installa questo APK manualmente senza disinstallare il gioco.",
+  "sha256": "763d9b97b22a54a1631a9f95db484f928bb638a34a8c629481d92af1844bc660",
+  "parts": [
+    "77d2aa616898789379a31ff11268ee75bc732f4c",
+    "e87a1e224e7851bed01440093e6b363216032602",
+    "ab2a95e424843cd9f69c52ef7af9e1e8c0723717",
+    "9c45b3183a7ee09b2d8abdcf321bad986d9a775b",
+    "6eeb511445bd3eb662a69eeb5be9bef29483f394",
+    "48f17dfbcda3874e231c16982284dff2a1d01104",
+    "01d3a628eba60c4e3bec35923cc634ff38a8fefa",
+    "b9792e2608952023191d12607b05af77b241f3ab",
+    "5bcd58b6545b06cb9491420f9aa1decc13f3711f",
+    "84000dd56145bac4fe2bec7b4caca166d7549e7d",
+    "fc7a37cf081cb60ce674e90027a7c39c783c9c08",
+    "a8238097ce16d8212fbfde764acaa95601cf0335",
+    "a903d243da56a5bb0c5c9c686293bc1f8887a952",
+    "3e6fb6183c56d3d7148e8b7b7415c48bfd01ef75",
+    "6632550504ead7e5822d6991e54201ed34afe3b9",
+    "44e1591c0195633818ddb9f57b87df5ea5c87d65"
+  ]
+}
