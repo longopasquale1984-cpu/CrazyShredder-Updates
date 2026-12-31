@@ -1,23 +1,10 @@
 {
-  "version": "1.8.8",
-  "notes": "Nuove pietre levigate in tre misure. Il colore viene dalla zona tagliata e resta sul detrito durante la raccolta, il trasporto e lo scarico.",
-  "sha256": "9d922060fcc6dd1744004365729dd11467eb0a59d0dcea2d7e827d9d05e7c5d6",
-  "parts": [
-    "352cb5b838f6fc158b23608a632e89c53ce84bab",
-    "ed18f29915b9a21ec1f15e6bc29fcded49f2e69a",
-    "8ed6e6980cf190840abf3ae4564e4ef0f861c98b",
-    "ac340f35c2a75b365bf722e8013ea39f62e29c35",
-    "104ea867bb9c1def94e2188d108a162d892a2cb5",
-    "799b469a6e1bc51177185a48a983ccfabd92a67d",
-    "6ac100c016ca6571313f52f3e9fdb9ef30003909",
-    "7726a7a388ff3c80ba1dedd50d4fd2498d83861b",
-    "a4218e4031abcee7217c1264337dd30143cca122",
-    "1eaa7fe8cb0b93f26d305d9e01ff0581c37f70e2",
-    "ada37b170afed93cd6f46d3ccb21a783c5ca6af8",
-    "569a92ca73873434afafb9976527a4cf35438b88",
-    "0f180ce19d6acbfdf29e4ad4014f1c8c750dcf4e",
-    "7a3de0f2947e356e82e1116ad7555c66b54f9f97",
-    "be8df05fc4424212f0711821b0646525187962a5",
-    "58a4be49e27e58534fc0a9bcac9da56a1f86b5d6"
-  ]
+  "version": "1.8.11",
+  "notes": "Corretto il rallentamento con molti detriti e il movimento continuo dei cumuli quando la lama è ferma. I detriti si stabilizzano e tornano a muoversi quando manca il sostegno.",
+  "sha256": "ee7e7787c9cf6f3c3bcd9c57f873c67c7ec1b29d22c5849072416ad2041dced2",
+  "delta": {
+    "base_tag": "v1.8.8",
+    "base_sha256": "9d922060fcc6dd1744004365729dd11467eb0a59d0dcea2d7e827d9d05e7c5d6",
+    "patch": "patches/1.8.11-from-1.8.8.b64"
+  }
 }
