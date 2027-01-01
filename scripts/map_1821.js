@@ -1,7 +1,7 @@
 /* 1.8.21: overhead, perspective, continuous illustrated world with visible routes even in locked biomes */
 (function(){
  const H=window;
- const esc=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;':'&quot;'}[k]));
+ const esc=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[k]));
  const first=b=>CampaignMap.stageBiome.indexOf(b)*10+1;
  const last=b=>(CampaignMap.stageBiome.lastIndexOf(b)+1)*10;
  const count=(a,z)=>{let n=0;for(let i=a;i<=z;i++)if(i<S.open||S.records[i]?.best)n++;return n};
