@@ -1,9 +1,8 @@
 {
-  "version": "1.8.18",
-  "base_version": "1.8.17",
-  "base_sha256": "db20ee129a2bf348e7e30da39f8a88bd3a6e5a0fe5d8ff2bc54899bc9faa7133",
+  "version": "1.8.19",
+  "base_version": "1.8.18",
+  "base_sha256": "4719e1ddc0bab62b7e3d2adc995dae28c3f36c3c3f326b1a7a610b8e8e4d3461",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Mappa scorrevole di 30 biomi e 100 tappe con sblocchi progressivi e immagini originali; figure più grandi e centrate nella zona di demolizione, portata della lama su 2 segmenti originali, salvataggi e aggiornamento automatico preservati.",
-  "public_signature_b64": "F5+fcGIEEMV3m5t1dE8q+ofYxMnzwhXOopwTSUSm7B5Ra0n+ngIQ3aEPIkKISEZ2eRdKqAgvFmZh4HgGvUKvczw08biVwBYOB1UWLT2bqZv/O/V9HVLLY4vdFynGCNFuwt6RE4sw3XMEJ5/+Fg+CgLbm8ay0p9eHvH3S1uGfMHn5sTXx4PfqEge1WnxCHhx9yTZgSyYF7jxifXHFQcYyENzSChkunaQUWQLlPheSiGfHpqF9cfK2xodU7xxSiBpKeKgfgySmAZ+t+ytnvZDMovQ0pYMLY/gI2U7WhQSbSVcUn6UXv5I3C2IJ0OJTT9o17uhcLliPO7+23tdoYhb65ngLs6Vl8HO6K4M6ky34PYMC/2jVwF/gk96wN2jIGpF0zo6t0K+K1EnzsU5utzYlF4pWPtyLOrGHiP8xspKhz3+sKqJwqzqvuLm6T9pJegy6+DO01jbmoXbgmjAoSF2gCegVTB3JAm4PcU7D+Sp5UKx1beThejlwsrYxL6hKgRbiMdwHvk7R2WdwpZPjYhHP0XfkGxTitsIZxBHV0FQ60Wc/tb+8pH5UqwkYgNb8TqD2UsJ1ZjMoJJpjHWyzdCYO8wA+4ddcCfPCGUGrYpqZ2C+H4VAMUNEtfQ6XEGDS3tCHMChyTnGLa3DNSgkdpurJll6MqftGaSo1pbRby7k55ec="
+  "phase": "prepare",
+  "notes": "Mappa mondiale unica scorrevole con 30 biomi collegati, mappe interne dei biomi e dei dieci livelli per tappa, camioncino generico animato con motore e sega sul pianale, scene illustrate con asset originali; riduzione 20% di motore, braccio, lama, imbuto e nastro, adattamento della portata delle figure. Conserva firma, garage, progressi e OTA."
 }
