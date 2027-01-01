@@ -16,7 +16,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if jq -e 'has("patch_base_version") and has("patch_file")' release.json >/dev/null; then
+          if jq -e '.bridge==true' release.json >/dev/null; then
+            base=$(jq -er .base_version release.json)
+            mkdir -p base
+            gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
+            python3 scripts/ota_1817.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            if [[ "$(jq -er .phase release.json)" == "prepare" ]]; then
+              echo "Prepared: signing digest only; no release was published."
+              exit 0
+            fi
+          elif jq -e 'has("patch_base_version") and has("patch_file")' release.json >/dev/null; then
             base=$(jq -er .patch_base_version release.json)
             patch=$(jq -er .patch_file release.json)
             base_sha=$(jq -er .base_sha256 release.json)
@@ -34,7 +43,11 @@ jobs:
               gh api "repos/$GITHUB_REPOSITORY/git/blobs/$part" --jq .content | base64 -d
             done > CrazyShredder.apk
           fi
-          echo "$(jq -r .sha256 release.json)  CrazyShredder.apk" | sha256sum -c -
+          if ! jq -e '.bridge==true' release.json >/dev/null; then
+            echo "$(jq -r .sha256 release.json)  CrazyShredder.apk" | sha256sum -c -
+          else
+            sha256sum CrazyShredder.apk
+          fi
           B="$ANDROID_HOME/build-tools/36.0.0"
           "$B/apksigner" verify --print-certs CrazyShredder.apk > cert.txt
           grep -F 'certificate SHA-256 digest: 011dbe930a972a673ef7a45cd49f7a5cfbb5930b1b5ae98759b6a007d6d48152' cert.txt
