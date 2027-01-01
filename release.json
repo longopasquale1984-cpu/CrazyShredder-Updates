@@ -3,6 +3,7 @@
   "base_version": "1.8.21",
   "base_sha256": "ad704d1db095f3dc913a372d4cb2a2a3b6d4276c701d866a8ab878f8ab9efaea",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Mappa illustrata e scorrevole con 30 biomi collegati, 100 tappe e 1.000 livelli. Puoi esplorare i percorsi bloccati, ingrandire la mappa con due dita, seguire il camioncino e avviare o riprendere i livelli disponibili. Immagini e catalogo sono inclusi nel gioco e funzionano offline. Firma e salvataggi invariati."
+  "phase": "signed",
+  "notes": "Mappa illustrata e scorrevole con 30 biomi collegati, 100 tappe e 1.000 livelli. Puoi esplorare i percorsi bloccati, ingrandire la mappa con due dita, seguire il camioncino e avviare o riprendere i livelli disponibili. Immagini e catalogo sono inclusi nel gioco e funzionano offline. Firma e salvataggi invariati.",
+  "public_signature_b64": "fhEHKHYoP+uJzpQoXFTH6JOSqKvuV/o1o8c303dySokypwp0xDjh9VdzcHtBqZ8OU5WALmg3UfH/R9/E5sDODJLODXJu8d4CZWjxzLpx/Y6jnXISjmRBgyhYCQmuz1Lh47G6x8Cm02VuxY2EBIcfvLizcZZfz5kV2VqO1ApyGMLRvQ7dIKvxLYJ1z6g0bqpmfJyQ8dUfnA5Rg6tnXJRD8gZYM/CZxz9Ngbz+AgbyU1zf+AD38i0CFUC5AflzSJoYGkww6vsy3atkC+qXrFJ79Wc3gNfPIgqoBAdbj4Jlq/YALZ6ft2dNcCUJnM8TS3bRk6xPsjLtbE2YpDvaq2U73WZZhdl79ls/f+0KT4vcMbHKoJwKYnI9slLSWmCit1fF178eQG5heJZ/laE5igGKzeAgGWHB38e+PHcOKageuYOWVzkD7uSxjofxHO3uDKlje+nAh+CJi8raFYD73NDExbdPTN23GunsZumPu27V3I5EDvkycsJ/LxjsMk+mLgTeMMrE976V7nNmJdB6ywByMaeFf33X6V3KiP6M2fSUxjxSLmrSDj51Oj2p5bF1FxXz33feb9L1O/mBCrYKj9BuE2HPPvs8kmEXVWvISdudEqeH+y0KZ8pSF00/Y1RP1nSfhEZI7uoOec3WQjDQFtKNY3XC5jSQYPCOIcG5tZ+P6kY="
 }
