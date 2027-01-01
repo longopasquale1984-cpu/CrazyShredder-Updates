@@ -132,7 +132,7 @@ def assets(base):
 
 def main(base_path,cfg_path,out_path):
  base=Path(base_path).read_bytes();cfg=json.loads(Path(cfg_path).read_text())
- assert cfg['version']==VERSION and cfg['base_version']=='1.8.17'
+ assert cfg['version']==VERSION and cfg['base_version']=='1.8.18'
  assert hashlib.sha256(base).hexdigest()==cfg['base_sha256']
  cert,pub=existing_cert_pub(base)
  assert hashlib.sha256(cert).hexdigest()==CERT_SHA
