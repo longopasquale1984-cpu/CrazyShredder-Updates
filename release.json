@@ -2,6 +2,7 @@
   "version": "1.8.17",
   "base_version": "1.8.16",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Correzione posizionamento verso sinistra, 2 segmenti iniziali di lunghezza normale, difficoltà progressiva entro ogni bioma e azzerata al bioma successivo, materiali senza durezza differenziata, carburante e olio pieni a ogni nuovo livello. Mantiene i 1.000 livelli e gli aggiornamenti automatici."
+  "phase": "signed",
+  "notes": "Correzione posizionamento verso sinistra, 2 segmenti iniziali di lunghezza normale, difficoltà progressiva entro ogni bioma e azzerata al bioma successivo, materiali senza durezza differenziata, carburante e olio pieni a ogni nuovo livello. Mantiene i 1.000 livelli e gli aggiornamenti automatici.",
+  "public_signature_b64": "p+CjIQ/K7zQy09s65d/mMTg4+c0Gl7VcXqitYFYhgaMv2jKMray7LeAwqPNj6rgLAH3MOf6Nfpl9qN6YMXs3idBN1OwdyB5Uq7Do3MscPyIXPFFrXjA1VAP/KAqVUXJFUY3FVDS1f66+XfhYZr8iLsBxvYfkS9o4MbpegK7Iwi+rFRS3lrRVXgimowrBuGe9lFEgq4EO9JXaO7bIlqFpOM+N5yZxWFfh/F2vXIFAu4WSFOuPZvwRwPhh65owB1Hqw7+IUfXTD+z6tOF4al1NYLIjdx1CiZO7tn4YWgWKlJ5uLZcuhOXRLdmaIXvjtzuDaDw7924a+hjjkfAJfuCTbR4cbmfK196Qp0Is5T8C8dNUzOW9WJoVMlCxwhSVr72YRgtndpr45fly1MeIUNJbDI2DbKKoVRtEG/UvusSxPS3s037akIm1U9qfBcjbMEq+FsbEpySjzsN+nv97V7+2+5cE8DdJRgGqHSpWEa3Tdwx904BPknu+BIRwd49VpHGPHwqy1ZsF8CS3hQg34LpamKJbwCOUh4tawdE5hWHV7QBLmEHKPXrwA1Meq4MIItpm+fke8g2our1jKmjJ9uBNsDQ135uEKnXqg5P8uNEaHO3EouBH1xg4jHyPaJOniXzdl6HEN4tUk6HUKyqZvgobkMTeHmGYRTVj1eZJmUQZjG0="
 }
