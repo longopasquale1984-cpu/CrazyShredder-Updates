@@ -1,9 +1,8 @@
 {
-  "version": "1.8.19",
-  "base_version": "1.8.18",
-  "base_sha256": "4719e1ddc0bab62b7e3d2adc995dae28c3f36c3c3f326b1a7a610b8e8e4d3461",
+  "version": "1.8.20",
+  "base_version": "1.8.19",
+  "base_sha256": "f9c6e72160146c77c4faaf19a2d9f06cd7ec2cb8c12570cbc8fad7bd186d132d",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Mappa mondiale unica scorrevole con 30 biomi collegati, mappe interne dei biomi e dei dieci livelli per tappa, camioncino generico animato con motore e sega sul pianale, scene illustrate con asset originali; riduzione 20% di motore, braccio, lama, imbuto e nastro, adattamento della portata delle figure. Conserva firma, garage, progressi e OTA.",
-  "public_signature_b64": "ZigbycWZHUMd5luIh0oKgcqzwos2nz88Ahv2AmHdkajUkCSdwwia2Ej8zq49ePvBQiGSXK+L/qgOeZctZs7gP4IeRd61trq7j4DC/kvTSuth5oEaxYICqCHkuChG2XybefQXQqmadLzwPu/voORXT3gF7uhAeZhjLkJSt5iZGi6vX1qKIbn+xtLcohboD3CbME8SRKl/8A4ReuWT7MZPZPaCXsbZsizP6HYP/XqZmGH1/DLtXUaPgS7jtBKL8b5vHU8js2DkssylOeMDMDreHPzPNDr3rttUXEpm2N4hpYa8gQr+9ezDByQfs4YeiZc0xX7LnqNDeDc01OW0BVhmz4d5BNaQOfL3ETz4nTSJrdkZamLnqiEWfxKEo/VxLgpU7twUNFuOnQjcz4+lwmIxsZ4wf4AOtTblztzKbNkQ1IE0YK9OyPpFBRDRZwyXISvxlLj5oEe3QOYKrcz7Cf/2fi4cxquaD1B6MGmBQ+sMvByyGZvOib1XMHWDPoPFFKFef6gO6KjZpfaWLhgiQ4thAj8Xu3m0UBuHj4TYYV/bUuuBdj7Ed0JEJ726iYfsD9vwXcTZQU59+n29wzW8PWUilFpe6Aau3aO3XQ3n4kDS4dnXJrV/HLYPL92LInXjtRQnXCeyEp9lh92KHC0P98a2dFiOvgmtxWUiVQx74SpzoH8="
+  "phase": "prepare",
+  "notes": "Mappa mondiale e mappe interne ridisegnate a schermo pieno con sentieri curvi, biomi illustrati, camioncino, livelli e tappe sbloccabili senza sovrapposizioni di riquadri o intestazioni. Nuova richiesta di conferma Esci/Annulla; uscita nativa Android con salvataggio, chiusura dell'attività e rimozione dalle app recenti. Stessa firma, progressi e aggiornamento automatico preservati."
 }
