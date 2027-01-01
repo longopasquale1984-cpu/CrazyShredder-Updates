@@ -1,0 +1,45 @@
+/* 1.8.20 full-screen maps: no modal panel overlay or doubled headers. */
+#app #ui[data-page="worldMap"],#app #ui[data-page="biomeMap"],#app #ui[data-page="csStage"]{padding:0!important;overflow:hidden}
+.mapFull{position:absolute;inset:0;display:flex;flex-direction:column;background:#2e684f;border:4px solid #21bccc;overflow:hidden;pointer-events:auto}
+.mapBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;height:57px;padding:4px 10px;background:linear-gradient(180deg,#0b3042ed,#072b3ce9);border-bottom:3px solid #f1c15f;color:#fff;box-shadow:0 6px 12px #06273078;z-index:5}
+.mapBar strong{flex:1;min-width:0;font-size:1.04em;text-shadow:0 2px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapBar span{color:#ffe28c;white-space:nowrap}
+#app #ui .mapBar button{margin:0;padding:7px 12px;min-height:36px;box-shadow:0 2px #062638;border-radius:12px;flex-shrink:0}
+#app #ui .mapBar .mapPrev{background:linear-gradient(#fff7df,#ecd8aa);border-color:#ffdf8a;color:#173b48;text-shadow:none}
+#app #ui .mapBar .mapCurrent{background:linear-gradient(#ffbd43,#d46d1b);border-color:#ffe0a2}
+.mapWorldScroll{overflow-y:auto;overflow-x:hidden;flex:1;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.worldTerrain{height:max(270px,71vh);position:relative;overflow:hidden;isolation:isolate;background-image:linear-gradient(#45acbb12,#143b3514),var(--map-art);background-position:center,var(--map-x) var(--map-y);background-size:cover,200% 300%}
+.worldTerrain::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at center,transparent 42%,#092c3785 100%)}
+.landTrail,.biomeTrail,.levelsTrail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 6px 3px #241a0b88)}
+.landTrail path,.biomeTrail path,.levelsTrail path{fill:none;stroke:#e5b46d;stroke-width:35;stroke-linecap:round;stroke-linejoin:round}
+.mapPlaceName{position:absolute;left:2%;top:6%;padding:5px 12px;background:#163c44ca;border-radius:22px;color:#ffefb0;font-size:1.1em;letter-spacing:.03em}
+.worldStop,.biomeStop{position:absolute;display:flex;align-items:center;flex-direction:column;z-index:2}
+.worldStop{top:29%;width:40%}
+.worldStop.left,.biomeStop.left{left:5%}.worldStop.right,.biomeStop.right{right:5%}
+#app #ui .mapStopButton{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;width:100%;margin:0;padding:2px 4px 8px;min-height:0;border:0;background:none!important;box-shadow:none!important;text-shadow:0 2px 3px #161f19;color:white;white-space:normal;overflow:visible}
+#app #ui .mapStopButton:disabled{opacity:.68;filter:saturate(.6)}
+.stopMedal{display:grid;place-items:center;flex-shrink:0;width:55px;height:55px;line-height:1;border:5px solid #ffe4a0;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff19b,#e59531 65%,#ad5d1b);color:#553013;text-shadow:0 1px #fff;font-size:1.5em;font-weight:900;box-shadow:0 5px 0 #80501d,0 6px 12px #223a2288}
+.woodSign{max-width:100%;display:inline-block;padding:8px 14px;border:3px solid #ffd490;border-radius:10px;background:linear-gradient(#a56a32,#734018);font-weight:900;box-shadow:0 4px 2px #3e271ba3;font-size:1.02em;line-height:1.15}
+.mapStopButton small{background:#173844cd;border-radius:12px;padding:3px 9px;color:#ffedc8;font-size:.75em}
+.travelTruck{width:120px;height:72px;filter:drop-shadow(0 7px 4px #173a4188);animation:truckArrive 1.25s ease-out both;overflow:visible}
+@keyframes truckArrive{0%{opacity:0;transform:translateX(-48px) translateY(-18px) rotate(-5deg)}100%{opacity:1;transform:none}}
+.biomeTerrain,.levelsTerrain{position:relative;flex:1;min-height:270px;overflow:hidden;background-image:linear-gradient(#00384920,#224b261e),var(--map-art);background-position:center,var(--map-x) var(--map-y);background-size:cover,200% 300%}
+.biomeStop{transform:translateY(-50%);width:38%}
+.biomeStop .travelTruck{width:88px;height:49px;margin-bottom:-6px}
+.biomeStop .stopMedal{width:44px;height:44px;font-size:1.2em}
+.biomeStop .woodSign{font-size:.87em;padding:6px 9px}
+.levelsTerrain{background-image:linear-gradient(#224a3c6b,#19343157),var(--map-art)}
+.levelsTrail path{stroke-width:28}
+.levelMapStop{position:absolute;transform:translate(-50%,-50%);z-index:2}
+#app #ui .mapLevelButton{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;margin:0;border:0;background:none;box-shadow:none;white-space:normal}
+.mapLevelButton .stopMedal{width:48px;height:48px;font-size:1.1em;border-width:4px}
+#app #ui .mapLevelButton:disabled .stopMedal{filter:grayscale(.85);opacity:.85}
+.mapLevelButton small{padding:2px 8px;border-radius:9px;background:#163d4ad4;color:white}
+#app #ui .mapLevelButton.done .stopMedal{background:radial-gradient(#a8ffae,#3a9d57)}
+#app #ui .mapLevelButton.now .stopMedal{box-shadow:0 0 0 7px #f7e57888,0 5px #76522b}
+.exitShade{position:absolute;inset:0;display:grid;place-items:center;background:#031d2bc9;pointer-events:auto;padding:20px}
+.exitDialog{background:linear-gradient(150deg,#f9edcc,#ebd6a5);border:5px solid #19b6c4;border-radius:25px;padding:25px;max-width:570px;color:#1b3341;text-align:center;box-shadow:0 9px 24px #051e2ec4;text-shadow:none}
+.exitDialog h2{color:#17394a;font-size:1.45em}.exitDialog p{color:#355268;font-size:1em}.exitDialog>div{display:flex;justify-content:center;gap:12px;margin-top:18px}
+#app #ui .exitDialog button{font-size:1.05em;min-width:130px}
+#app #ui .csExitButton{padding:.37em .7em;font-size:.8em;margin-top:4px;background:linear-gradient(#85547c,#5c355d);border-color:#bf95b2}
+@media(max-width:650px){.mapBar{height:46px;gap:4px;padding:3px 5px}.mapBar strong{font-size:.82em}#app #ui .mapBar button{padding:4px 7px;min-height:29px;font-size:.75em}.stopMedal{width:42px;height:42px;font-size:1.12em}.woodSign{font-size:.86em;padding:5px 7px}.travelTruck{width:85px;height:51px}.biomeStop .woodSign{font-size:.74em}.biomeStop .stopMedal{width:34px;height:34px}.mapLevelButton .stopMedal{width:35px;height:35px}.exitDialog{padding:15px}}
