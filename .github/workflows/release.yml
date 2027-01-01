@@ -20,7 +20,9 @@ jobs:
             base=$(jq -er .base_version release.json)
             mkdir -p base
             gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
-            if [[ "$(jq -er .version release.json)" == "1.8.21" ]]; then
+            if [[ "$(jq -er .version release.json)" == "1.8.22" ]]; then
+              python3 scripts/ota_1822.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            elif [[ "$(jq -er .version release.json)" == "1.8.21" ]]; then
               python3 scripts/ota_1821.py base/CrazyShredder.apk release.json CrazyShredder.apk
             elif [[ "$(jq -er .version release.json)" == "1.8.20" ]]; then
               echo "Compiling Android activity with native exit bridge"

@@ -1,9 +1,8 @@
 {
-  "version": "1.8.21",
-  "base_version": "1.8.20",
-  "base_sha256": "41d72a1a8bf443209f309976920fe31bd363dd304179b88ee137977c80f08f31",
+  "version": "1.8.22",
+  "base_version": "1.8.21",
+  "base_sha256": "ad704d1db095f3dc913a372d4cb2a2a3b6d4276c701d866a8ab878f8ab9efaea",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Nuova mappa mondiale unica dall'alto in prospettiva in stile cartoon: 30 biomi con sentieri e tappe sempre visibili anche quando bloccati, mappe interne dei biomi esplorabili, camioncino trasportatore generico. Conservati salvataggi, firma originale e uscita con conferma.",
-  "public_signature_b64": "QVQDcn7cAtzNglwDloc+JzUJsxE4pmPUDJ05ekxf+mcpIsvEbnfMeNYz9jMmKAB1ibP4qUprcGg2QI6Uevi+sivhF574byH5F9hdtj1dTYXcbbuuir1GX5BMIZCie1wq6iHhFv5hS/EcXqctNSlVv6VY5/yVL/jRA6CczNRyixYXXp3vZkvK+wX/mlNt/dLnBSU2xaHTVL66x8KjmAtpT1yyr2wnf+ziAXsMWLzj52RB+sAc4FMXUoS9/g6DoSamb4pulfVFzuexadRt0VhblISUBUjKu/LOZ+ZffBBIPVDk8j6pOoh5qR+B+cbFzBnmqBlmmh2B8WTF6plYjeYesF8cIZifPKy5RWMHv3OL5W2QDDX1NfigEOBFlHZkAjMh7SUZCAOoFQHq0hucULrvtqRLhLiz04C4/HJhsUqf87ZYfMXWwV99xTlV76jjej5gLXuR5YAm3GEjfSCsqUMGTeXS/6DEIO6UI8eU4rQj2hcUOz6e4KjK1E/TlA2n87sQC9m+Q54B1c77CYs9qgQibgnRzcc+6Tr5tNh0zuiuaszDdhY9pRKK5GB/QKfFEDUXr9iP71Obxrv7oaNCHm26zIQcwANXyOvBy1WR+409d+VQaVXcmZAWvKK1t1D+LXePZuKFapSpPM94pszP+eRNzF6flow4iYSFI+HPyV8xsfw="
+  "phase": "prepare",
+  "notes": "Mappa illustrata e scorrevole con 30 biomi collegati, 100 tappe e 1.000 livelli. Puoi esplorare i percorsi bloccati, ingrandire la mappa con due dita, seguire il camioncino e avviare o riprendere i livelli disponibili. Immagini e catalogo sono inclusi nel gioco e funzionano offline. Firma e salvataggi invariati."
 }
