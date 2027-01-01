@@ -69,7 +69,7 @@
   const locked=first(b)>S.open;
   const name=CampaignMap.biomeNames[b-1];
   const inner=art(b)+road((last(b)-first(b)+1)/10,false)+nodes(b,false);
-  show('biomeMap','<div class="map21Surface">'+head(name,'Mondo','worldMap('+first(b)+')')+'<div class="map21Inside">'+inner+'<div class="map21ZoneTitle">'+esc(name)+' · '+(locked?'🔒 Bioma da sbloccare':'Tocca una tappa')</div></div></div>');
+  show('biomeMap','<div class="map21Surface">'+head(name,'Mondo','worldMap('+first(b)+')')+'<div class="map21Inside">'+inner+'<div class="map21ZoneTitle">'+esc(name)+' · '+(locked?'🔒 Bioma da sbloccare':'Tocca una tappa')+'</div></div></div>');
  };
  // The 10 level nodes still use the verified stage map logic from 1.8.20.
 })();
