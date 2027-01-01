@@ -20,7 +20,11 @@ jobs:
             base=$(jq -er .base_version release.json)
             mkdir -p base
             gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
-            python3 scripts/ota_1817.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            if [[ "$(jq -er .version release.json)" == "1.8.18" ]]; then
+              python3 scripts/ota_1818.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            else
+              python3 scripts/ota_1817.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            fi
             if [[ "$(jq -er .phase release.json)" == "prepare" ]]; then
               echo "Prepared: signing digest only; no release was published."
               exit 0
