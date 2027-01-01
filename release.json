@@ -1,8 +1,8 @@
 {
-  "version": "1.8.14",
-  "notes": "Fondale marino: effetto subacqueo con acqua, raggi, bolle e fauna; lama e motore partono da 80 °C, si raffreddano fino a 1 °C in modo indipendente (più lentamente durante l'uso). Il polpo interviene automaticamente su ogni componente e lo riscalda fino a 80 °C. Mantiene ottimizzazioni dei detriti e firma degli aggiornamenti precedenti.",
-  "sha256": "a1bb23ae70bed92c93399e094b03b72f960dd740eddbb1fb655676d8cf77b258",
-  "patch_base_version": "1.8.13",
-  "base_sha256": "4de261626b2b6442a906e1b6812b4ec1800127e5ebcd102a2785c5e2abad4783",
-  "patch_file": "patches/1814.delta.b64"
+  "version": "1.8.15",
+  "notes": "Nuova progressione di Crazy Shredder: 30 biomi, 100 tappe e 1.000 demolizioni riorganizzate; immagini associate ai rispettivi ambienti, modelli e monete conservati, potenziamenti separati per bioma con sblocco progressivo; scala di gioco fissa e miglioramenti a Savana e Cantiere. La mappa scorrevole illustrata e gli adattamenti di alcuni soggetti restano in sviluppo.",
+  "sha256": "d52b715ed3f07b41b13cb4e8cc52363832429276ba41aa1bf37e98b6169ee089",
+  "patch_base_version": "1.8.14",
+  "base_sha256": "a1bb23ae70bed92c93399e094b03b72f960dd740eddbb1fb655676d8cf77b258",
+  "patch_file": "patches/1815.delta.b64"
 }
