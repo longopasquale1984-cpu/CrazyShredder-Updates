@@ -20,7 +20,15 @@ jobs:
             base=$(jq -er .base_version release.json)
             mkdir -p base
             gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
-            if [[ "$(jq -er .version release.json)" == "1.8.19" ]]; then
+            if [[ "$(jq -er .version release.json)" == "1.8.20" ]]; then
+              echo "Compiling Android activity with native exit bridge"
+              A="$ANDROID_HOME/platforms/android-36/android.jar"
+              B="$ANDROID_HOME/build-tools/36.0.0"
+              mkdir -p build1820/classes build1820/dex
+              javac -source 8 -target 8 -encoding UTF-8 -classpath "$A" -d build1820/classes Game.java Updates.java UpdateFile.java
+              "$B/d8" --min-api 26 --lib "$A" --output build1820/dex build1820/classes/it/longo/infinitedemolition/*.class
+              python3 scripts/ota_1820.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            elif [[ "$(jq -er .version release.json)" == "1.8.19" ]]; then
               python3 scripts/ota_1819.py base/CrazyShredder.apk release.json CrazyShredder.apk
             elif [[ "$(jq -er .version release.json)" == "1.8.18" ]]; then
               python3 scripts/ota_1818.py base/CrazyShredder.apk release.json CrazyShredder.apk
