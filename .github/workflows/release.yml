@@ -23,7 +23,11 @@ jobs:
             [[ "$patch" =~ ^patches/[a-zA-Z0-9._-]+$ ]]
             mkdir -p base
             gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
-            python3 scripts/reconstruct_apk.py base/CrazyShredder.apk "$patch" CrazyShredder.apk "$base_sha" "$(jq -er .sha256 release.json)"
+            if [[ "$patch" == *.mini.json ]]; then
+              python3 scripts/reconstruct_mini_apk.py base/CrazyShredder.apk "$patch" CrazyShredder.apk "$base_sha" "$(jq -er .sha256 release.json)"
+            else
+              python3 scripts/reconstruct_apk.py base/CrazyShredder.apk "$patch" CrazyShredder.apk "$base_sha" "$(jq -er .sha256 release.json)"
+            fi
           else
             jq -er '.parts[]' release.json | while read -r part; do
               [[ "$part" =~ ^[0-9a-f]{40}$ ]]
