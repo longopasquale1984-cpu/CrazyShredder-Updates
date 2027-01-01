@@ -1,8 +1,8 @@
 {
-  "version": "1.8.15",
-  "notes": "Nuova progressione di Crazy Shredder: 30 biomi, 100 tappe e 1.000 demolizioni riorganizzate; immagini associate ai rispettivi ambienti, modelli e monete conservati, potenziamenti separati per bioma con sblocco progressivo; scala di gioco fissa e miglioramenti a Savana e Cantiere. La mappa scorrevole illustrata e gli adattamenti di alcuni soggetti restano in sviluppo.",
-  "sha256": "d52b715ed3f07b41b13cb4e8cc52363832429276ba41aa1bf37e98b6169ee089",
-  "patch_base_version": "1.8.14",
-  "base_sha256": "a1bb23ae70bed92c93399e094b03b72f960dd740eddbb1fb655676d8cf77b258",
-  "patch_file": "patches/1815.delta.b64"
+  "version": "1.8.16",
+  "notes": "Correzione display panoramico: immagini da demolire, motore, lama e braccio visualizzati grandi e centrati nell'area di gioco, senza riduzione in base al livello; braccio base a due segmenti con portata sufficiente a raggiungere l'intera scultura. Restano 30 biomi, 100 tappe e 1.000 demolizioni. Salvataggi e acquisti invariati.",
+  "sha256": "d12faca3d3c2ba4a8d5939cb307ef1593c7f92a71eca977c3ebab2644ca58bf2",
+  "patch_base_version": "1.8.15",
+  "base_sha256": "d52b715ed3f07b41b13cb4e8cc52363832429276ba41aa1bf37e98b6169ee089",
+  "patch_file": "patches/1816.mini.json"
 }
