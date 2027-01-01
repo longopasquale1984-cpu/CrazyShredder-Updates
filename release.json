@@ -1,8 +1,7 @@
 {
-  "version": "1.8.16",
-  "notes": "Correzione display panoramico: immagini da demolire, motore, lama e braccio visualizzati grandi e centrati nell'area di gioco, senza riduzione in base al livello; braccio base a due segmenti con portata sufficiente a raggiungere l'intera scultura. Restano 30 biomi, 100 tappe e 1.000 demolizioni. Salvataggi e acquisti invariati.",
-  "sha256": "d12faca3d3c2ba4a8d5939cb307ef1593c7f92a71eca977c3ebab2644ca58bf2",
-  "patch_base_version": "1.8.15",
-  "base_sha256": "d52b715ed3f07b41b13cb4e8cc52363832429276ba41aa1bf37e98b6169ee089",
-  "patch_file": "patches/1816.mini.json"
+  "version": "1.8.17",
+  "base_version": "1.8.16",
+  "bridge": true,
+  "phase": "prepare",
+  "notes": "Correzione posizionamento verso sinistra, 2 segmenti iniziali di lunghezza normale, difficoltà progressiva entro ogni bioma e azzerata al bioma successivo, materiali senza durezza differenziata, carburante e olio pieni a ogni nuovo livello. Mantiene i 1.000 livelli e gli aggiornamenti automatici."
 }
