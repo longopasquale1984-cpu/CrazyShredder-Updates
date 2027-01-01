@@ -14,37 +14,9 @@ jobs:
       - name: Ricomponi APK gia firmato e verifica installabilita
         env:
           GH_TOKEN: ${{ github.token }}
-          CS_SIGNING_P12_B64: ${{ secrets.CS_SIGNING_P12_B64 }}
-          CS_SIGNING_PASSWORD: ${{ secrets.CS_SIGNING_PASSWORD }}
         run: |
           set -euo pipefail
-          # New update mode: rebuild assets, align, then sign with protected Secrets.
-          if jq -e '.auto_sign==true' release.json >/dev/null; then
-            [[ "$(jq -er .version release.json)" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-            base=$(jq -er .base_version release.json)
-            patch=$(jq -er .patch_file release.json)
-            [[ "$patch" =~ ^patches/[a-zA-Z0-9._-]+\.json$ ]]
-            mkdir -p base
-            gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
-            python3 scripts/build_unsigned_update.py base/CrazyShredder.apk "$patch" unsigned.apk release.json
-            B="$ANDROID_HOME/build-tools/36.0.0"
-            "$B/zipalign" -f -p 4 unsigned.apk aligned.apk
-            if [[ -z "${CS_SIGNING_P12_B64:-}" || -z "${CS_SIGNING_PASSWORD:-}" ]]; then
-              echo "::error::Missing CS_SIGNING_P12_B64 or CS_SIGNING_PASSWORD GitHub Actions Secrets"
-              exit 1
-            fi
-            keyfile="$RUNNER_TEMP/crazy-shredder-signing.p12"
-            trap 'rm -f "$keyfile"' EXIT
-            umask 077
-            printf '%s' "$CS_SIGNING_P12_B64" | base64 --decode > "$keyfile"
-            export CS_APK_SIGN_PASSWORD="$CS_SIGNING_PASSWORD"
-            "$B/apksigner" sign --ks "$keyfile" --ks-type PKCS12 \
-              --ks-key-alias crazyshreddertest \
-              --ks-pass env:CS_APK_SIGN_PASSWORD --key-pass env:CS_APK_SIGN_PASSWORD \
-              --v1-signing-enabled true --v2-signing-enabled true \
-              --out CrazyShredder.apk aligned.apk
-            unset CS_APK_SIGN_PASSWORD
-          elif jq -e '.bridge==true' release.json >/dev/null; then
+          if jq -e '.bridge==true' release.json >/dev/null; then
             base=$(jq -er .base_version release.json)
             mkdir -p base
             gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
@@ -71,7 +43,7 @@ jobs:
               gh api "repos/$GITHUB_REPOSITORY/git/blobs/$part" --jq .content | base64 -d
             done > CrazyShredder.apk
           fi
-          if ! jq -e '.bridge==true or .auto_sign==true' release.json >/dev/null; then
+          if ! jq -e '.bridge==true' release.json >/dev/null; then
             echo "$(jq -r .sha256 release.json)  CrazyShredder.apk" | sha256sum -c -
           else
             sha256sum CrazyShredder.apk
