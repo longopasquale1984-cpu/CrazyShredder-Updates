@@ -1,0 +1,34 @@
+
+/* 1.8.21 overhead-perspective illustrated maps: paths visible also for locked biomes */
+#app #ui[data-page="worldMap"],#app #ui[data-page="biomeMap"]{padding:0!important;overflow:hidden!important;background:transparent!important}
+.map21Surface{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#518d92;pointer-events:auto}
+.map21Head{z-index:8;height:49px;flex-shrink:0;display:flex;align-items:center;gap:7px;padding:4px 11px;background:linear-gradient(#173c5b,#0d2f49);border-bottom:3px solid #ffc765;color:#fff;box-shadow:0 6px 12px #163a5677}
+.map21Head strong{flex:1;min-width:0;font-size:1.04em;text-shadow:0 2px 3px #001c29;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map21Head span{color:#ffdc7f;font-weight:900;white-space:nowrap}
+#app #ui .map21Head button{margin:0;padding:7px 10px;min-height:31px;flex-shrink:0;border-radius:11px;font-size:.84em}
+.map21WorldScroll{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;background:linear-gradient(180deg,#8fc7e5,#b1d5ce)}
+.map21Island{position:relative;width:100%;height:max(365px,87vh);overflow:hidden;isolation:isolate;border-top:8px solid #9de0ef;background:#5fa38f}
+.map21Island:nth-child(even){transform:none;background:#6199a6}
+.map21Island::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,#19546644 100%)}
+.map21Terrain{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 8px #18394560);transform:perspective(900px) rotateX(15deg) scale(1.05);transform-origin:center}
+.map21Road{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 7px 4px #57442e8c);transform:perspective(900px) rotateX(12deg)}
+.map21Road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map21Stop{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);z-index:3;max-width:22%}
+#app #ui .map21StopButton{display:flex;flex-direction:column;align-items:center;min-height:0;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:0 2px 3px #214e5b;white-space:normal;color:#fff}
+.map21StopButton b{width:43px;height:43px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#fff5b4,#e7a334 65%,#ae6a20);border:4px solid #fff3cc;box-shadow:0 4px 1px #7f552b,0 6px 9px #294c4f88;border-radius:50%;font-size:1.1em;color:#604016}
+.map21StopButton small{font-weight:900;background:#1a5667ca;padding:3px 6px;border-radius:8px;line-height:1.2;font-size:.69em}
+.map21Stop.locked .map21StopButton b{background:radial-gradient(#bac7d0,#758a9e);border-color:#e4edf1}
+.map21Stop.locked .map21StopButton{opacity:.9}
+.map21Truck{width:92px;height:51px;filter:drop-shadow(0 5px 3px #122d3977);animation:map21Drive .9s ease-out both}
+@keyframes map21Drive{from{transform:translate(-38px,-8px);opacity:0}to{transform:none;opacity:1}}
+.map21BiomeTitle{position:absolute;top:3%;left:3%;max-width:54%;z-index:4}
+#app #ui .map21BiomeButton{white-space:normal;min-height:0;margin:0;padding:9px 16px;border:3px solid #ffdfa7;border-radius:15px;background:linear-gradient(#9d6835,#6f3b1a);box-shadow:0 5px 0 #5c371c,0 7px 10px #18394488;color:white;text-shadow:0 2px 3px #382018;font-size:1.1em}
+.map21BiomeButton b,.map21BiomeButton small{display:block}
+.map21BiomeButton small{font-size:.64em;color:#fff0ce}
+.map21You{position:absolute;bottom:4%;left:5%;border-radius:18px;padding:5px 15px;background:#159c64;color:white;font-weight:900;border:3px solid #a6ffd5;box-shadow:0 3px 7px #17494b85}
+.map21Inside{position:relative;flex:1;min-height:0;overflow:hidden;background:#76a891}
+.map21Inside .map21Terrain,.map21Inside .map21Road{height:100%}
+.map21Inside .map21Stop{max-width:27%}
+.map21Inside .map21StopButton small{font-size:.7em}
+.map21ZoneTitle{position:absolute;left:2%;top:3%;padding:7px 12px;background:#234b4fba;border:2px solid #f3d9a8;border-radius:15px;color:#fff4d8;font-weight:900;font-size:.95em}
+@media(max-width:680px){.map21Head{height:42px;padding:3px 6px}.map21Head strong{font-size:.78em}#app #ui .map21Head button{padding:3px 6px;font-size:.72em}.map21Island{height:max(310px,84vh)}.map21StopButton b{width:34px;height:34px;font-size:.9em}.map21StopButton small{font-size:.6em}.map21Truck{width:71px;height:39px}.map21BiomeButton{font-size:.83em!important}.map21BiomeTitle{max-width:61%}}
