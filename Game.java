@@ -23,6 +23,12 @@ public class Game extends Activity {
   try{f=file.startWrite();f.write(data.getBytes(StandardCharsets.UTF_8));file.finishWrite(f);return true;}
   catch(Exception e){if(f!=null)file.failWrite(f);return false;}
  }
+ @JavascriptInterface public void exitGame(){
+  Game.this.runOnUiThread(()->{
+   if(Game.this.isFinishing())return;
+   Game.this.finishAndRemoveTask();
+  });
+ }
  @JavascriptInterface public void buzz(int ms,int a){
  Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);
  if(v!=null&&v.hasVibrator())v.vibrate(VibrationEffect.createOneShot(ms,a));
@@ -45,9 +51,18 @@ public class Game extends Activity {
  w.loadUrl("file:///android_asset/index.html");
  Updates.check(this);
  }
+ @Override protected void onDestroy(){
+  if(w!=null){
+   w.stopLoading();
+   w.removeJavascriptInterface("Device");
+   w.destroy();
+   w=null;
+  }
+  super.onDestroy();
+ }
  @Override public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f)getWindow().getDecorView().setSystemUiVisibility(5894);}
- @Override public void onBackPressed(){w.evaluateJavascript("back()",new ValueCallback<String>(){public void onReceiveValue(String v){if("true".equals(v))finish();}});}
- @Override protected void onPause(){w.evaluateJavascript("sleepGame()",null);w.onPause();super.onPause();}
+ @Override public void onBackPressed(){if(w!=null)w.evaluateJavascript("back()",new ValueCallback<String>(){public void onReceiveValue(String v){if("true".equals(v))finishAndRemoveTask();}});}
+ @Override protected void onPause(){if(w!=null){w.evaluateJavascript("sleepGame()",null);w.onPause();}super.onPause();}
  @Override protected void onResume(){super.onResume();if(w!=null)w.onResume();}
  @Override protected void onActivityResult(int request,int result,android.content.Intent data){
   super.onActivityResult(request,result,data);
