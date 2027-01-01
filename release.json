@@ -3,6 +3,7 @@
   "base_version": "1.8.19",
   "base_sha256": "f9c6e72160146c77c4faaf19a2d9f06cd7ec2cb8c12570cbc8fad7bd186d132d",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Mappa mondiale e mappe interne ridisegnate a schermo pieno con sentieri curvi, biomi illustrati, camioncino, livelli e tappe sbloccabili senza sovrapposizioni di riquadri o intestazioni. Nuova richiesta di conferma Esci/Annulla; uscita nativa Android con salvataggio, chiusura dell'attività e rimozione dalle app recenti. Stessa firma, progressi e aggiornamento automatico preservati."
+  "phase": "signed",
+  "notes": "Mappa mondiale e mappe interne ridisegnate a schermo pieno con sentieri curvi, biomi illustrati, camioncino, livelli e tappe sbloccabili senza sovrapposizioni di riquadri o intestazioni. Nuova richiesta di conferma Esci/Annulla; uscita nativa Android con salvataggio, chiusura dell'attività e rimozione dalle app recenti. Stessa firma, progressi e aggiornamento automatico preservati.",
+  "public_signature_b64": "HDIwfXmWWdC4pPv0y/SC/wfBqsDazJ6PH3VIespRcFj+7Fm1YRTnGTSggF3CZ5ZepOSkqRWmw3JRvftUvMUe7TgywvGrjEuZ5Q6klkmw0eJYgiOlG9c8OJs9hGhmRIJDC1ukYFgIQxscvW0WWrYXHvMBcnh1jvMtCFmgxVXJdIi0B/0mAn+DMeRUcPl9HwU0uOWOknwSMIAboIGa0J8yDIyJcswwY10uYJytgvPB23Mn0eGvNZbiH37WYqIvxoW8kGxqugkQOeKK0beZn8SDtQj03n2/8z7u9St8TXXsGUKDKLGFClw6j4MwKcHK6+tNoRtcBr59jnvLiGh07NKbxjCSOfe8XH3+gI1hfHq3xol32q4AcQukKqBfOe7iy9DtjQ7ncKACfaB/dvgiaPJ/uDiqDU41xt3dUmTkvqL0qVyiHH0rduigdrYwUN1LpOulUyrO3Ef8F0M941Rx0fdMkJyy6C9S/cRy+VkPF8oeH7vs/buxSv5ZXNwT0ONFwsW29GfFtDYF7zTWD5FAMkv6U53foidyiOdmColTIRVmtfmiow6hdHrPhmzs5vgojOgTgDFaCAs1Zits0T2lsG7GA2101x6sUhEFIo00JlJVjTX+ORJcwRerBeW2EGkWKicJ2lPr/SW+1bsP6dXLt8DHoS6cw9M320j/uxChCww/WIA="
 }
