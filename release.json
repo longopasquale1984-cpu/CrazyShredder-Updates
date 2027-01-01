@@ -3,6 +3,7 @@
   "base_version": "1.8.20",
   "base_sha256": "41d72a1a8bf443209f309976920fe31bd363dd304179b88ee137977c80f08f31",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Nuova mappa mondiale unica dall'alto in prospettiva in stile cartoon: 30 biomi con sentieri e tappe sempre visibili anche quando bloccati, mappe interne dei biomi esplorabili, camioncino trasportatore generico. Conservati salvataggi, firma originale e uscita con conferma."
+  "phase": "signed",
+  "notes": "Nuova mappa mondiale unica dall'alto in prospettiva in stile cartoon: 30 biomi con sentieri e tappe sempre visibili anche quando bloccati, mappe interne dei biomi esplorabili, camioncino trasportatore generico. Conservati salvataggi, firma originale e uscita con conferma.",
+  "public_signature_b64": "pquahRlNuU4uwNv/fu0qzc8/vaRj/pu06c8bpwAymrYQk1EaUjfn5wqmOsLFUzlHQ4FMqZ7S/tgKo9EaCrbtHlXV3A8/kGWBWgR/C6Cpz+9mO+3mpzRr4paSr1y31eet1Lv4DAoUOJFptIQFl84KVtUTNTBMmjY0HFnAjbs4jEyGp26Wn0KjV2TcXN+iN6qZ2DjxAyBryx9g/nOL1tnTPkaiwiA4BCiKrXPFoCljtS3m1NX/4a5JFD21CXRNY5fCl7KJXfXRDSw/JL6GK2rYyaOiReAfSaDtJHlnQ/KAH768VFIoAzS7Eu8U2wj57hGLdFRMQveO7Pg1dqnqk+DfujvEc6tJqlNtf451cC2Z7N2L7b83dBcTWrV0KZi+s2ysQsmRh1fTNqpGFwKeB2T2J/ZHMXoY1ghuPJ/crJTCzp3VlYj4b1iHtpicZ29/qwhayhefQo+DdPAOYp+KJk0NHaXYDfDQhtNIk42uUQupgwbobGj/9L9Skxluj+LRyR1YWqAuj1YsX7jGdtoZFMUCGd0Hd23ir7zJdWg5sm5bVxynjCN9NV63g+bSWRTvpTG6Abo1t6ywh9GlBcXU8VQnfUw9xI3eq5vu67hIDJJbqalZyOGH3kIyvdFuR2pJ0fiMpaTsyyiuLXuCAM1JOzJ6FZp+WusOuHwz5ZK5tLFjbuI="
 }
