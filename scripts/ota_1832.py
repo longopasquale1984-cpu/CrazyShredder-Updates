@@ -21,7 +21,11 @@ def assets(base):
  def change(text,a,b):
   assert text.count(a)==1,a
   return text.replace(a,b)
- assert 'function beaconState()' in d and "?'amber':'green'" in d and 'function motorBeacon()' in d
+ with zipfile.ZipFile(io.BytesIO(base)) as z:
+  for name in z.namelist():
+   if name.endswith('.js'):
+    for line in z.read(name).decode().splitlines():
+     if 'beaconState' in line or 'motorBeacon(' in line or "'amber'" in line:print(name,line[:350])
  start=store.index('function dieselPose30(')
  assert 'function dieselTest28()' in store and 'const dieselImage29=' in store
  store=store[:start]+(DIR.parent/'rig32.js').read_text()

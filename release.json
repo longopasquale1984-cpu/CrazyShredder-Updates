@@ -4,5 +4,6 @@
   "base_sha256": "2187b367cc9bd53c6b1282dadd342e500ccb5c072125da1b509c574f9e02e78e",
   "bridge": true,
   "phase": "prepare",
-  "notes": "Lampeggiante del motore giallo lampeggiante in funzione, rosso fisso se bloccato e verde fisso se pronto a partire."
+  "notes": "Lampeggiante del motore giallo lampeggiante in funzione, rosso fisso se bloccato e verde fisso se pronto a partire.",
+  "prepare_step": "Verifica stati del lampeggiante nella base OTA"
 }
