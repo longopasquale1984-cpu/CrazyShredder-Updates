@@ -3,7 +3,7 @@
   "base_version": "1.8.35",
   "base_sha256": "830a1c391a30cb829f3438ee46fbe900498195ad83360405896836e2db2e9b2d",
   "bridge": true,
-  "phase": "prepare",
+  "phase": "signed",
   "notes": "Scocca al bordo inferiore dello schermo, figura e superficie del nastro a filo del terreno.",
-  "step": "layout"
+  "public_signature_b64": "UiEn7e/gBoZMyxzf39/GVWoRZrTtqC4A1CkehZcYTy9Im7KbGaS1InTuqMWBefXhnUoiqV9HTH0uGGyro3ZJCvxYf8El7AWmvdNnNottI1FtsHDgCH+D5ODwdxs8nhQo1jVtmPm4kkGQbdifsAE3h5P/YRUT+cmx2cjtUu2acvObUwEItsm11JDWe2SKQ9EatsxubtDsBIb7IV0VRAgT/lJIQt99bq1p4BvNZAntdM8ULLiGDQdoX561d06lyJx5DLp44gA7C+GGMDeRaK8Z5DbfJ0rrXIQwHK7Wnna5dfGkMpdJOkdJgfwr5U7LgKJQ69vjpEKPZgOHr4GC56NAZoY/Apb5ogB+XRHZCABBABCi+Xt7rYYjbqcMMOZX2y4Swk5HCrJ93ulm3M+VMq7FlL5hBpErWFpAQ9XEJRelIBV6vpx1egTGyop7p28ghzBj5GlSy/e6JZCXJIaPKyjvVEhurrm8i+FP5CunAYDDTHGUWdYKBBu3u9/S23bsX3ELUJawaeTZrx3BwP1uhe1bSzyld+LckAC0Rf8DvksYmATv+vH1FFlrhgkzhdCJMl2E5YQr340pDA5DMGX9VbKFvS/L/o+jqBMbDkzHJ4HOOHfTXmjyZJSBCgWaTsSs+hNiL55W2jjQmXczubZvksNW19eJV/3aDFp1b6QLfipUL7w="
 }
