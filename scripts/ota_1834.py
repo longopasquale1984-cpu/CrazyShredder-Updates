@@ -21,10 +21,52 @@ def assets(base):
   return text.replace(a,b)
  out={}
  def put(n,s):out['assets/'+n]=enc(s.encode());js[n]=s
+ d=js['draw.js']
+ d=change(d,"floor:H-55*zoom-3","floor:H-109*zoom-3")
+ d=change(d,"pavement(floor-camY,Z);","pavement(floor-camY+54*Z,Z);")
+ d=change(d,"y+28*z","y-8*z")
+ d=change(d,"function motorSpace(){","function motorSpace(){")
+ d=change(d,"c.save();c.translate(45,0);c.scale(.76,.76);","c.save();c.translate(12,0);c.scale(.76,.76);")
+ d=d[:d.index(" c.save();c.scale(1,.8);",d.index("function machine()"))]+""" shell34(endX());c.lineCap='round';
+ line(22,-29,54,-55,16,'#572e1f');line(22,-29,54,-55,13,'#ed770e');line(23,-34,53,-58,2,'#ffd77c');
+ """+d[d.index("const hose=makeHose()",d.index("function machine()")):]
+ d=d[:d.index(' line(54,-55,50,-30')]+""" motorSpace();paintMotor();c.restore();
+ """+d[d.index("if(mode==='game'&&g.penguin?.crossing)",d.index("function machine()")):]
+ d=change(d,'r*1.04);c.restore();bladeSteam();','r*1.04);c.restore();axle34();bladeSteam();')
+ d=change(d,'drawDebris();if(hose)drawTurbine(hose.m);motorSpace();','drawDebris();lip34();if(hose)drawTurbine(hose.m);motorSpace();')
+ put('draw.js',d+'\\n'+(DIR.parent/'shell34.js').read_text())
+ put('workshop.js',(DIR.parent/'art34.js').read_text())
  out['AndroidManifest.xml']=enc(manifest)
- for n,s in js.items():
-  for i,l in enumerate(s.splitlines()):
-   if (n=='funnel.js' and i<55 or n=='impact.js' and 56<=i<73 or n=='world.js' and 209<=i<=217 or n=='debris.js' and ('80' in l or '82' in l or 'hopper' in l) or 'hopperBodies(' in l):print('X',n,i,l[:300])
+ import subprocess,tempfile
+ for n in out:
+  if n.endswith('.js'):subprocess.run(['node','--check'],input=js[n[7:]].encode(),check=True)
+ with tempfile.TemporaryDirectory() as t,zipfile.ZipFile(io.BytesIO(base)) as z:
+  z.extractall(t,[n for n in z.namelist() if n.startswith('assets/')])
+  root=Path(t)/'assets'
+  for n in out:
+   if n.endswith('.js'):(root/n[7:]).write_text(js[n[7:]])
+  h=root/'index.html'
+  h.write_text('<script>window.addEventListener("error",e=>{if(e.message)document.documentElement.dataset.failure=e.message+" "+e.filename+":"+e.lineno})</script>'+h.read_text()+"""<script>
+ setTimeout(()=>{try{
+ const before=S.u[0];S.u[0]=0;S.rent={};
+ if(catalog.some(a=>a.length!==1)||segments()!==2||linkSize()!==64)throw Error('catalog');
+ primeGear();S.u[0]=1;if(segments()!==3)throw Error('segments');S.u[0]=before;
+ if(!stage)throw Error('stage missing');
+ home();mode='game';g.phase='run';g.engine=true;S.u[0]=0;
+ for(const rank of [0,1,3]){ S.u[4]=rank===3?10:rank;
+  S.u[0]=rank;resetArm();
+  for(const dist of [32,80,500]){
+   g.x=54+dist;g.y=-55;solve();machine();if(arm.at(-1).x!==g.x||arm.at(-1).y!==g.y)throw Error('hub');
+   if(arm.length!==rank+3||Math.abs(g.x-54-Math.min(dist,64*(rank+2)))>.01)throw Error('reach');
+  }
+ }
+ document.documentElement.dataset.result='passed-game';
+ mode='intro';
+ }catch(e){document.documentElement.dataset.failtest=e.stack.slice(0,200)}},2200)
+ </script>""")
+  res=subprocess.run(['google-chrome','--headless','--disable-gpu','--allow-file-access-from-files','--virtual-time-budget=3000','--dump-dom',h.as_uri()],capture_output=True,timeout=45)
+  print('BROWSER',res.stdout.decode()[:570])
+  assert 'data-result="passed-game"' in res.stdout.decode() and 'data-failure=' not in res.stdout.decode()[:500]
  return out
 
 def main(base_path,cfg_path,out_path):
