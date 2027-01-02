@@ -1,9 +1,8 @@
 {
-  "version": "1.8.30",
-  "base_version": "1.8.29",
-  "base_sha256": "f9c0d843ae2a4c3c464434483993b6e64ccca94c2fa30737ee4e28efeec0bbb8",
+  "version": "1.8.31",
+  "base_version": "1.8.30",
+  "base_sha256": "2187b367cc9bd53c6b1282dadd342e500ccb5c072125da1b509c574f9e02e78e",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Diesel 01 equipaggiabile dallo Store. Motore, imbuto e nastro in una base unica. Segmenti rigidi, lama dentata e scarico dei detriti nella bocca superiore.",
-  "public_signature_b64": "upPdluCPx186dDRuNSjK1EgROYc9iR0b84+ZUItGbt064OI2mfjd1MCYGp8jTscIJsYr5d9On6fGaiMLV0V1c18NDVwQg1WazrRB84q8zD2Kc4Ldmo/qjgJ46xGsGXtnlpgQueiZZs+j0ack4/F9XWEG0BFZwpMiLslh/BZ2ANs/zZDZF2098wJeMikv6UhqMViRI1nIinz6HNeI9+BBYJNfkOV2ApXSFpkHJKoJlrfj1YWKkXDbIoHAUsYTY5BaUj34hxl5DfPARef86dcTnpXgtfHB6choYNXA4qozaaIP2L8lCT0WabNeNNvRDpG5lnvBmmGhzaDOCmJvJAu/QrQvNavVpCoWYIZLrBx7pUTo7yfeyxISOGvGeZHOIQPBZuJOSlLxhbBc4V5blxOpQkfNMctSD5n2B2cEyb+a0ILsF1tWmaEn2pjIlqq5xUO5zRYMQyzCEHsMBLSZDRt4oAUd8ifbWdji1b47RkS4hdJVPOQ5/nXDSWMl6EN7GgohRbpqssUKB2SIEpTwJeY2+6C8Bz4hYZHn5tVu6Z1MevOCpqBXuTS6GMoxs4IsuwWCFvDdORMwOEl++IsR4wex8rJbdRfS8W1f9e7Ic9ikyk+HbYv1MLnd4f1aQYId4FJt9StART2GmRYdJl02OTRUU6Adlxguasnefth7/AIeNuo="
+  "phase": "prepare",
+  "notes": "Diesel 01: segmenti più corti con rientro nel motore, imbuto ampliato sotto il nastro, frecce corrette e fumo variabile con lo sforzo."
 }
