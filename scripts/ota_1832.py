@@ -23,9 +23,7 @@ def assets(base):
   return text.replace(a,b)
  with zipfile.ZipFile(io.BytesIO(base)) as z:
   w=z.read("assets/workshop.js").decode()
-  world=z.read("assets/world.js").decode()
-  for line in world.splitlines():
-   if 'stalled' in line or 'startLeft' in line or 'motorTemp>' in line:print(line[:260])
+
  d=change(d,""" if(g.stalled||!g.engine)return 'red'
  if(g.motorTemp>=80)return 'amber'
  return g.engine?'green':'red'""",""" if(g.stalled&&g.motorTemp>60)return 'red'
