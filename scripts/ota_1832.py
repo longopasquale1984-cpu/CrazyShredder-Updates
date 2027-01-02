@@ -22,10 +22,9 @@ def assets(base):
   assert text.count(a)==1,a
   return text.replace(a,b)
  with zipfile.ZipFile(io.BytesIO(base)) as z:
-  for name in z.namelist():
-   if name.endswith('.js'):
-    for line in z.read(name).decode().splitlines():
-     if 'beaconState' in line or 'motorBeacon(' in line or "'amber'" in line:print(name,line[:350])
+  w=z.read("assets/workshop.js").decode()
+  print(d[d.index('function beaconState'):d.index('function motorBeacon')])
+  print(w[w.index('function rigLamp26'):w.index('function rigLamp26')+1400])
  start=store.index('function dieselPose30(')
  assert 'function dieselTest28()' in store and 'const dieselImage29=' in store
  store=store[:start]+(DIR.parent/'rig32.js').read_text()
