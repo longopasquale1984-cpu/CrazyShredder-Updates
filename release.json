@@ -3,6 +3,7 @@
   "base_version": "1.8.27",
   "base_sha256": "8e020a92d790b4465d0f62f52b59029e745068156cc09c7fc666d669f89ad50d",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Store > Prova Diesel. Test separato del kit iniziale con accensione, gas, fumo dalle due marmitte, braccio e cassa da demolire."
+  "phase": "signed",
+  "notes": "Store > Prova Diesel. Test separato del kit iniziale con accensione, gas, fumo dalle due marmitte, braccio e cassa da demolire.",
+  "public_signature_b64": "c3t59NT7YCRMQWe8UG5te3Nek8xqfzn1fBo3Ii7vnO1yixXF4llQ92pEdgxMKh6RSNE0f4sDXrvEyXDxip7ykndZ5d/Nnr1DGC3iVNQf4/l0+Pirbf7SSmuOBSyBivayW9OUrbuS1qDLYzJUcPyWOCzM10n7mxAAPSyzbdmXaX+4odqzKN8CEl/yxTL7hGx6S86nvLIow/WfRMAbh7Bcq+8LSR+UwaB52ukrI4V1j8pf2NL8b478M4fyjsJ6njZ7wxJio5e2n0zMBvLUAywtvcHD4OAdFZfgDK+YfPxJwg3tenVuGX8b43Kf/bbck5LKkbL1ldxvZGtJMiriUlEXpXk2JHA7EWsYcG8pZyRVO+QzD7Q053i1Cqk9/PaOkWlw5it1eFfz7yMlHaYj61BrVbZvX89Fm5cakIViseg8bMoiV7VWmNvCsvsrJZN2Zo227Q406FPcB4C9y3FYdRRxRKvonURLQKum6inI7GGhIwdztj2g/vPyrg0iDl4ndSKs/uniTXp9vlKk1T04x8As4QpGLBTVmkKe7nKi+WS23chjaSZFHLP61ZVnapg1RjPzNvJoW6hkSkXLYm94IAEmal/vReVErUC+2eDvJ/ZoloHgB6DlXMJmRvrSfpAlAryv4cMLpIq+cB4rKXH3iaSNIDEwD7lwGJTdp3Sg1fXN1ZM="
 }
