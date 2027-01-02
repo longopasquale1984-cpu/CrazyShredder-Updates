@@ -4,5 +4,6 @@
   "base_sha256": "72099e636084e46fd1e3aafb747951f417fffb8535aedc0d14fa52230f02c1c7",
   "bridge": true,
   "phase": "prepare",
-  "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store."
+  "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store.",
+  "step": "Controlla collegamenti fra store, disegno e segmenti"
 }
