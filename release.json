@@ -5,5 +5,5 @@
   "bridge": true,
   "phase": "prepare",
   "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store.",
-  "step": "Disegna i tre componenti standard e verifica avvio in Chrome"
+  "step": "Rimuovi miniature e verifica in partita il braccio a 2, 3 e 5 segmenti"
 }

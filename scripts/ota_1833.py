@@ -2,7 +2,8 @@
 """1.8.33: Standard. Retain the 1.8.32 native APK."""
 import base64,hashlib,io,json,struct,sys,zipfile,zlib
 from pathlib import Path
-from ota_1817 import existing_cert_pub,block,digest_of,rebuild
+from ota_1817 import existing_cert_pub,block,digest_of
+from clean33 import rebuild
 from ota_1821 import CERT_SHA,enc
 
 VERSION='1.8.33'
@@ -23,8 +24,8 @@ def assets(base):
  s=js['store.js']
  lab=s[s.index('let labBackup'):s.index('function linkSize')].replace('210 modelli e ','')
  maps=s[s.index('// Display catalog'):s.index('// Fixed-length two-link')]
- print('MAP',maps[:160])
- put('store.js',(DIR.parent/'base33.js').read_text()+'\n'+lab+maps)
+ print('MAP',len(maps.splitlines()),maps[-85:])
+ put('store.js',(DIR.parent/'base33.js').read_text()+'\n'+lab)
  put('workshop.js',(DIR.parent/'art33.js').read_text())
  r=js['rewards.js']
  put('rewards.js',r[:r.index('const specialNames')]+ 'const exclusive=[];\n'+r[r.index('function localDay'):])
@@ -51,11 +52,22 @@ def assets(base):
  const before=S.u[0];S.u[0]=0;S.rent={};
  if(catalog.some(a=>a.length!==1)||segments()!==2||linkSize()!==64)throw Error('catalog');
  primeGear();S.u[0]=1;if(segments()!==3)throw Error('segments');S.u[0]=before;
- document.documentElement.dataset.result='ready-'+mode;
+ if(!stage)throw Error('stage missing');
+ home();mode='game';g.phase='run';g.engine=true;S.u[0]=0;
+ for(const rank of [0,1,3]){
+  S.u[0]=rank;resetArm();
+  for(const dist of [32,80,500]){
+   g.x=54+dist;g.y=-55;solve();machine();
+   if(arm.length!==rank+3||Math.abs(g.x-54-Math.min(dist,64*(rank+2)))>.01)throw Error('reach');
+  }
+ }
+ document.documentElement.dataset.result='passed-game';
+ mode='intro';
  }catch(e){document.documentElement.dataset.failtest=e.stack.slice(0,200)}},2200)
  </script>""")
   res=subprocess.run(['google-chrome','--headless','--disable-gpu','--allow-file-access-from-files','--virtual-time-budget=3000','--dump-dom',h.as_uri()],capture_output=True,timeout=45)
-  print('BROWSER',res.stdout.decode()[:600],res.stderr.decode()[-300:])
+  print('BROWSER',res.stdout.decode()[:570])
+  assert 'data-result="passed-game"' in res.stdout.decode() and 'data-failure=' not in res.stdout.decode()[:500]
  return out
 
 def main(base_path,cfg_path,out_path):
