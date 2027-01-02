@@ -18,10 +18,45 @@ def assets(base):
  def change(text,a,b):
   assert text.count(a)==1,a
   return text.replace(a,b)
- for n,s in js.items():
-  for i,l in enumerate(s.splitlines()):
-   if (n=='workshop.js' and 239<=i<258 or n=='physics.js' and i<28 or n=='world.js' and 60<=i<=80 or 'blocks117' in l or 'catalog)' in l or 'finishes' in l or 'driveIndex(' in l or 'armGauge(' in l or 'function bladeFinish' in l or 'showroom27' in l or 'function home(' in l or 'function setup(' in l):print('X',n,i,l[:220])
- return {'AndroidManifest.xml':enc(manifest)}
+ out={}
+ def put(n,s):out['assets/'+n]=enc(s.encode());js[n]=s
+ s=js['store.js']
+ lab=s[s.index('let labBackup'):s.index('function linkSize')].replace('210 modelli e ','')
+ maps=s[s.index('// Display catalog'):s.index('// Fixed-length two-link')]
+ print('MAP',maps[:160])
+ put('store.js',(DIR.parent/'base33.js').read_text()+'\n'+lab+maps)
+ put('workshop.js',(DIR.parent/'art33.js').read_text())
+ r=js['rewards.js']
+ put('rewards.js',r[:r.index('const specialNames')]+ 'const exclusive=[];\n'+r[r.index('function localDay'):])
+ d=js['draw.js']
+ d=change(d,'if(S.diesel30&&dieselSolve30())return;', 'if(arm.length!==segments()+1)arm=Array.from({length:segments()+1},()=>({x:54,y:-55}));')
+ d=change(d,'if(dieselDrive30())return;', '')
+ d=change(d,'linkSize()*(S.diesel30?.8:1)','linkSize()')
+ d=change(d,'return finishes[currentPart(0).f]',"return ['#ff9b24','#ffe1a0','#903710']")
+ put('draw.js',d)
+ put('places.js',js['places.js'].replace('Store · Diesel 01','Store'))
+ put('world.js',js['world.js'].replace('stage.link=82;', 'stage.link=linkSize();').replace('g.link=82;', 'g.link=linkSize();'))
+ out['AndroidManifest.xml']=enc(manifest)
+ import subprocess,tempfile
+ for n in out:
+  if n.endswith('.js'):subprocess.run(['node','--check'],input=js[n[7:]].encode(),check=True)
+ with tempfile.TemporaryDirectory() as t,zipfile.ZipFile(io.BytesIO(base)) as z:
+  z.extractall(t,[n for n in z.namelist() if n.startswith('assets/')])
+  root=Path(t)/'assets'
+  for n in out:
+   if n.endswith('.js'):(root/n[7:]).write_text(js[n[7:]])
+  h=root/'index.html'
+  h.write_text('<script>window.addEventListener("error",e=>{if(e.message)document.documentElement.dataset.failure=e.message+" "+e.filename+":"+e.lineno})</script>'+h.read_text()+"""<script>
+ setTimeout(()=>{try{
+ const before=S.u[0];S.u[0]=0;S.rent={};
+ if(catalog.some(a=>a.length!==1)||segments()!==2||linkSize()!==64)throw Error('catalog');
+ primeGear();S.u[0]=1;if(segments()!==3)throw Error('segments');S.u[0]=before;
+ document.documentElement.dataset.result='ready-'+mode;
+ }catch(e){document.documentElement.dataset.failtest=e.stack.slice(0,200)}},2200)
+ </script>""")
+  res=subprocess.run(['google-chrome','--headless','--disable-gpu','--allow-file-access-from-files','--virtual-time-budget=3000','--dump-dom',h.as_uri()],capture_output=True,timeout=45)
+  print('BROWSER',res.stdout.decode()[:600],res.stderr.decode()[-300:])
+ return out
 
 def main(base_path,cfg_path,out_path):
  base=Path(base_path).read_bytes();cfg=json.loads(Path(cfg_path).read_text())

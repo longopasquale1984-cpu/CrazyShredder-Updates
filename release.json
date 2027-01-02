@@ -5,5 +5,5 @@
   "bridge": true,
   "phase": "prepare",
   "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store.",
-  "step": "Controlla vincoli di partenza e dipendenze dei disegni"
+  "step": "Disegna i tre componenti standard e verifica avvio in Chrome"
 }
