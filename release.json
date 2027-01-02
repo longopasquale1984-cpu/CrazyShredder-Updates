@@ -1,9 +1,8 @@
 {
-  "version": "1.8.25",
-  "base_version": "1.8.24",
-  "base_sha256": "cd933272a9ba152d37bb482b13708eefb6983188e19a91bb61d1532facf1ef35",
+  "version": "1.8.26",
+  "base_version": "1.8.25",
+  "base_sha256": "3fa20e83dfe0663b87572c76ec4f13ddf9d6a24ac66595520bcdd69c7ef3d9bf",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Tutti i 1000 livelli: bersagli più grandi, motori e aiutanti più piccoli, comandi compatti. Nomi delle tappe nella mappa.",
-  "public_signature_b64": "kf2sb/yRcDFr150d2yT/fHgp68azzWCjQTajYuqDd/rlpsx+vSnnaupDRMUQWK/1Yy7SU+6S30We2mxivuZuIFElkBBFnrjJXcv78S3IICU71OZcW7lPCWkYO3uvB6BpTJx7tffj2dQuV/HBPTU9V3WF3NdICWDlG1DgAJ/3H7LAQGh92nQBiFrlFce8K+YqyL+ivMTdYhW74IGEOShqdsvAnck0OfEwNtmmCAYjdsbMqj1WTY3/6fsc5bTHCGGgaKn7VSGn3Jtp3MQVjt7T1N5BG9EyxP5wjO1HUMD6eb7v+MDmXeg3UZfkwXFMGCJGdOwYF7y6a6EC+JROUOg4zX6XmKwUl/S89ffdwrLgTjhwzznvFy91JtqjlmbVovlw232pA5sQBzmh12EkbXfNFamCKy64UMQfYMGOuaCEM5m5v5hN3pFOozhXqfN6l0txIcMU/zYZ9+ELFSDOjQNoxJukG4e5PgwTf1K3U6qJ/NsZ/SnEo3bZuM2JxgnP35MRMjjxfQnbgrTXuS6mAHwH6I9fwrM/8MZZ398MAIsNqbXp2ytzeSIEkvRx8xpEfgCTH2QL2k/+MNnUyfLmE1FE/p/qt74mYJGEQXyoQ/5lGHFFH3iqMQ0X/gCJaDZJSXs++iXvWaJGI8/IUM5sIFt2wXuvcIKusY7655tR5oTGpe4="
+  "phase": "prepare",
+  "notes": "Lampeggianti integrati a tre colori, bracci personalizzati e lame con cinque profili di taglio. Prima macchina vintage."
 }
