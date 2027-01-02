@@ -1,9 +1,8 @@
 {
-  "version": "1.8.32",
-  "base_version": "1.8.30",
-  "base_sha256": "2187b367cc9bd53c6b1282dadd342e500ccb5c072125da1b509c574f9e02e78e",
+  "version": "1.8.33",
+  "base_version": "1.8.32",
+  "base_sha256": "72099e636084e46fd1e3aafb747951f417fffb8535aedc0d14fa52230f02c1c7",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Lampeggiante del motore giallo lampeggiante in funzione, rosso fisso se bloccato e verde fisso se pronto a partire.",
-  "public_signature_b64": "F+FORbyj2R0WnHFO69phXHdtrWc5ugzyYUtzL3aMBodSmjw0axPpGvsXfxmvHYYftwL3lUzJmdMYpWSmduKtMOVGRESxkkjs6j+jcPuDB+OB8sJBXjoz+IYXkIgCwhHzAPpPQSDgreCpccqcDFm+8c275H+S1+hraXD8iATLxyZrRuG+dkSIA66ZPj6Cuhkg/TTBg7jt08u0bUk89rf6QJDLsjZ3Bc5rU4MxIBC5D7JAXFzyUF7uqe2tIJOZwSx1NDpBBYzYC3oAAP0hFr6oTO712xOXzZaVgSbWJ+T5MzrKhf+oDV4HnQJBg0AG9VsODSbib/mFQ3b8AqM7RcC8pFj+pcMH6w9I5WtCxaZVdDkR9ZQmQVihjAgaZFYO9w6/gK2C6+ryb8nXHH0g530MJX1ULxmJc3u5euimaXXA8g+pStELf+uYl0CUaZSV/GojQXCLvl/MaRQ58IA3uCmDX+siFmhxB1yC8thq3IbJQiOWa4GQqAYt3ra9lWY/R2Ao07jStxz2nEFMpGCO3pBjbEbzHQbZh6OqN8PfPjJCeeCRyRZ+Uy8jmGnpMeOMVHk7XbLM2V68pJeTH16xbvKvSk6DEOqq9a4YPK1V1TJXDnhg7GXqEif/vHQ1+dy7eOrHPQTEncma6aFyAwbzu62fMP5bDvDCG1lzHZrmBsy0K4Q="
+  "phase": "prepare",
+  "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store."
 }
