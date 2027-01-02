@@ -25,7 +25,7 @@ def assets(base):
  import re
  for n,s in js.items():
   for i,l in enumerate(s.splitlines()):
-   if (n=='savana.js' and i<200 or n=='debris.js' and (38<=i<=72 or 215<=i<=244) or n=='funnel.js' and 140<=i<=183 or 'function blast' in l or 'function breakCell' in l or 'function smash' in l):print('X',n,i,l[:320])
+   if (re.search(r'function burst|burst[(]|savVine|function specialCut|function chipUnits|function markCut|function pieceValue|function chipSpan|function destroy|function hitCell',l) or n=='debris.js' and (38<=i<=49 or 272<=i<=294 or 410<=i<=434) or n=='funnel.js' and 240<=i<=245):print('X',n,i,l[:320])
  return out
 
 def main(base_path,cfg_path,out_path):
