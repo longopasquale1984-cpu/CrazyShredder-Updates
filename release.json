@@ -3,6 +3,7 @@
   "base_version": "1.8.22",
   "base_sha256": "323e788e971e915acd8499b43a1354c26caf19dac80feb9033819381cbb361c8",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Mappa del mondo lineare con 30 biomi collegati. Ogni bioma ha una strada scorrevole con tutte le demolizioni in ordine, anteprime delle immagini originali, oscuramento dei livelli non completati, cornice luminosa sul livello attuale e lucchetto sui livelli da sbloccare. Le 100 tappe restano accessibili dalla barra superiore. Tocca una figura per vedere il dettaglio e iniziare la partita quando disponibile. Salvataggi e progressione invariati."
+  "phase": "signed",
+  "notes": "Mappa del mondo lineare con 30 biomi collegati. Ogni bioma ha una strada scorrevole con tutte le demolizioni in ordine, anteprime delle immagini originali, oscuramento dei livelli non completati, cornice luminosa sul livello attuale e lucchetto sui livelli da sbloccare. Le 100 tappe restano accessibili dalla barra superiore. Tocca una figura per vedere il dettaglio e iniziare la partita quando disponibile. Salvataggi e progressione invariati.",
+  "public_signature_b64": "HO8WiSTmxJAGtDaj9MK3Ygdot5biSqPPPodlg5/6/igdg0d21NY/vb9xApvLn4NvLIvd9KLAGHk7bpgbe5r9LI7CcLsz1KqaUlPyLxXXaKh+TWZzGo2kC3UvtX8lotztSATL0rCjQ/QIMJiCkWwhhT0MAAQE/eoFDrgFZzlSGcQ643Wbggsx2MDaKXD8uM8DojLRlHM08s4GZaXaif3t+MxGGxEZ42uSKs4PlYuY/UjuxhVVMSy1Ec3+y47qrMFELMqNqReCeHn5nsUvgl6q41MHzF+QXKQlHQB0U2HwBjCs0V4wvnAxUoEKVp+mjP7mEa0hQKbaijfCw9aYjqsAmU4n4EhLBpje0qgMN7MbjVaqkQhnDPIwMVgRfLnVJTDkuFdRL61MqCAXolpHYBnUDXpLcRE2a6cdax5EKz8EeoAFkmR/20S5LJgsGzUxJOcpgHuw10scsiMWLDzThtW9qTA0O1R4PCZzPqujO8D9xGWrCuCtx5/hV4mDjcHqcXStvDExc++g2t5rQvbwSQQVGm184+taN2OpuVSARIFy/0ONh8nOoi1QXrl4BGD3f6dW7UZsekXqXOHa3x7g2FuQ7Lzb51hSggklW/hpZrVJoWTxl3JYU4xrYNtpDE7XPX/MWL4AcR5cPHafpYnIZLisJ9j1KhaWU3FiiWKyFlpMlmE="
 }
