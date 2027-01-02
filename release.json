@@ -5,5 +5,5 @@
   "bridge": true,
   "phase": "prepare",
   "notes": "Nastro a filo del terreno, detriti nascosti all’ingresso nell’imbuto e bombardamento di Tarzan alleggerito.",
-  "step": "Verifica impatti di Tarzan e raccolta dei detriti"
+  "step": "Verifica (n=='savana.js' and "
 }
