@@ -23,14 +23,21 @@ def assets(base):
   return text.replace(a,b)
  with zipfile.ZipFile(io.BytesIO(base)) as z:
   w=z.read("assets/workshop.js").decode()
-  print(d[d.index('function beaconState'):d.index('function motorBeacon')])
-  print(w[w.index('function rigLamp26'):w.index('function rigLamp26')+1400])
+  world=z.read("assets/world.js").decode()
+  for line in world.splitlines():
+   if 'stalled' in line or 'startLeft' in line or 'motorTemp>' in line:print(line[:260])
+ d=change(d,""" if(g.stalled||!g.engine)return 'red'
+ if(g.motorTemp>=80)return 'amber'
+ return g.engine?'green':'red'""",""" if(g.stalled&&g.motorTemp>60)return 'red'
+ return g.engine&&!g.stalled?'amber':'green'""")
+ w=change(w,"amber:'#ff9400'","amber:'#ffda00'")
+ w=change(w,"const phase=(time*(state==='red'?1.65:state==='amber'?1.25:.72)+id*.13)%1;","if(state!=='amber')time=0; const phase=state==='amber'?(time*1.35+id*.13)%1:0;")
  start=store.index('function dieselPose30(')
  assert 'function dieselTest28()' in store and 'const dieselImage29=' in store
  store=store[:start]+(DIR.parent/'rig32.js').read_text()
  store+='\n'+(DIR.parent/'drive32.js').read_text()
  d=change(d,'L=linkSize(),total=', 'L=linkSize()*(S.diesel30?.8:1),total=')
- return {'assets/draw.js':enc(d.encode()),'assets/store.js':enc(store.encode()),'AndroidManifest.xml':enc(manifest)}
+ return {'assets/workshop.js':enc(w.encode()),'assets/draw.js':enc(d.encode()),'assets/store.js':enc(store.encode()),'AndroidManifest.xml':enc(manifest)}
 
 def main(base_path,cfg_path,out_path):
  base=Path(base_path).read_bytes();cfg=json.loads(Path(cfg_path).read_text())

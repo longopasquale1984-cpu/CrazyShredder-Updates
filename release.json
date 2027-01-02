@@ -5,5 +5,5 @@
   "bridge": true,
   "phase": "prepare",
   "notes": "Lampeggiante del motore giallo lampeggiante in funzione, rosso fisso se bloccato e verde fisso se pronto a partire.",
-  "prepare_step": "Verifica condizioni di blocco e animazione della spia comune"
+  "prepare_step": "Allinea il lampeggiante comune alla disponibilità del motore"
 }
