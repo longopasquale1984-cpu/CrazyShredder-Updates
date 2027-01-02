@@ -1,9 +1,8 @@
 {
-  "version": "1.8.35",
-  "base_version": "1.8.34",
-  "base_sha256": "cc2c62c19cc58cf105c72644d7db8c90b25c60b16448244af53ec55eb9f892a3",
+  "version": "1.8.36",
+  "base_version": "1.8.35",
+  "base_sha256": "830a1c391a30cb829f3438ee46fbe900498195ad83360405896836e2db2e9b2d",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Nastro a filo del terreno, detriti nascosti all’ingresso nell’imbuto e bombardamento di Tarzan alleggerito.",
-  "public_signature_b64": "Tkn9qWmWjgiLFbO6alq+6vkSHCAVWinYOMjdyOThuC5EnnJVbpDpZcpUUpy6RWX3oUVb9qmmFXXPB7gSY59H5DYjXPs4DXIuXjvNsAdHaKVcPC+tiGRRzXa9nNUFxzjpLdOMWZn4JfNapqEQ4/DLS/IPa2shogxhWci3EDbnedl5FgiZHRo2ETGhCZEUfUbDyxtzEZM+n53trYh/0a4MgSpfpD6hKLmb2EeNzDt8LDou3BfG29/jFuB2bGeJVowheid2HAmOy//0UzbpqVMieE+GjoBrWjlyS2y5Un9s+C3d3VwPZdH7C12Z/GOId5rzU2CjY+JuSUIoelA/gAaES2ahVr3Zt//vcrqaUEdQ9iXxtnzvQ5ig1muGoCQLMyo8PECIvB6owOt+l3JqP0Pa4NrnqqYG6P5YP+uy0EGHR04if1rO1cThqWxo5VjKvouo+3Sj4E2mkF9PG0cAGwZZSktIu9TmZaDuz3kW/7LzWhfv1FBlriLPxyHiLdgk96VXFXu1tCzyvWV6jd1Ok0X4L2XhuOzwoAQpag9z2/TbGGxrQ4ROjP48soS1mH927cG6dDif8jbhq56br+Idj3wdi9AEwU9k4xwbRb3B9+RHRMrVwfjKMcnTzEPv63Mi77hIZUCbrlYm8COTGSirvbOMgT0RzWN2F/JtyccrOqEs9a8="
+  "phase": "prepare",
+  "notes": "Scocca al bordo inferiore dello schermo, figura e superficie del nastro a filo del terreno."
 }
