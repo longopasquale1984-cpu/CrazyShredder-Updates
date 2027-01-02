@@ -18,11 +18,9 @@ def assets(base):
  def change(text,a,b):
   assert text.count(a)==1,a
   return text.replace(a,b)
- import re
  for n,s in js.items():
   for i,l in enumerate(s.splitlines()):
-   if (n=='comics.js' and i<95 or n=='rewards.js' and 74<=i<=118 or n=='gauge.js' and 165<=i<=173 or n=='workshop.js' and re.match('^(function|const|let)',l) or re.search(r'exclusive|shard|rigLamp26|motorUnit|fanLayers|lathe[(]|icon[(]|showroom27|sprite[(]current|storeView|fitArm|stock[(]|minLinks|function safeStart',l)):
-    print('X',n,i,l[:450])
+   if (n=='workshop.js' and 239<=i<258 or n=='physics.js' and i<28 or n=='world.js' and 60<=i<=80 or 'blocks117' in l or 'catalog)' in l or 'finishes' in l or 'driveIndex(' in l or 'armGauge(' in l or 'function bladeFinish' in l or 'showroom27' in l or 'function home(' in l or 'function setup(' in l):print('X',n,i,l[:220])
  return {'AndroidManifest.xml':enc(manifest)}
 
 def main(base_path,cfg_path,out_path):
