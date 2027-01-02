@@ -25,7 +25,7 @@ def assets(base):
  import re
  for n,s in js.items():
   for i,l in enumerate(s.splitlines()):
-   if (n=='events.js' and 44<=i<=60 or n=='terrain.js' and i<19 or 'function disturb' in l or 'function shock' in l or 'function nearCells' in l or 'blast' in l and len(l)<350 or 'function savActive' in l):print('X',n,i,l[:320])
+   if (n=='world.js' and 221<=i<=245 or n=='physics.js' and 25<=i<=41 or n=='impact.js' and 12<=i<=27 or 'savActive=' in l or 'function initEvents' in l or 'function makeWall' in l):print('X',n,i,l[:320])
  return out
 
 def main(base_path,cfg_path,out_path):
