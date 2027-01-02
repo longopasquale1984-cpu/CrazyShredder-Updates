@@ -1,9 +1,8 @@
 {
-  "version": "1.8.31",
+  "version": "1.8.32",
   "base_version": "1.8.30",
   "base_sha256": "2187b367cc9bd53c6b1282dadd342e500ccb5c072125da1b509c574f9e02e78e",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Diesel 01: segmenti più corti con rientro nel motore, imbuto ampliato sotto il nastro, frecce corrette e fumo variabile con lo sforzo.",
-  "public_signature_b64": "MusBpAIMr8LIv/dNwlRTK0znrgiRzhgoMMYgGa7zNpt9SV47wIOuYYKPknQkJErARRM8XCA5g4xYOtPbxsP0tVW9BwNz5yvF7Ej0wwArKWni4HFqz/jwv9c5677dC1UI0qWqW48MUA6NWbYzZ+nP7712GpEnPHa1TGzOKGVcgOSLF21ubxdd1UO3eXKy3sHzb/gSQHQe8Jni4kQ9FUXvYdl0kLdvbhgxrT/PXG5sMletyfsjEVnf6Z9+zQ8NnSAry/LVCou7h0QyzVhGgQlTsKyi/kzRQaqHIYpsbZZoAsH38uvP5k783Wh/INcikDsz4LvzXJ8VQe/jJ35U0ecBgNtAUD8ZzjFPDO14CgjgwUZr4fSrD7O8qvJKqF+fqXXBdl6/LVLfNNPI/TRNLoN4Dl7y5ZfPMh57ggssc3VmLA+mwa8Zcxo4bLA5v5X4H4rLzkX3RM6wJkMo+unv3fkInV1wHvCRU3QXJf/gua3EB9+AdvLZmPg8sSJzExXAgTC/kEjja5LxpSv2bTElnvc+UzPI1Y9ORCBurbQ8h6wga90xPkB4dNR+G/fBGPQ7opJ2W8AUKpGXtK3x/GeNPqLIbVHIkYPWgCSGzNHiOHQnlfMLAYVQc+a+WnMiNyNtpBUOOaPkR30V5bEqyITOWoW/YrrZp+n4sufReCOtCAXmRxo="
+  "phase": "prepare",
+  "notes": "Lampeggiante del motore giallo lampeggiante in funzione, rosso fisso se bloccato e verde fisso se pronto a partire."
 }
