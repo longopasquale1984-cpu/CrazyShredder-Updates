@@ -24,7 +24,7 @@ def assets(base):
  out['AndroidManifest.xml']=enc(manifest)
  for n,s in js.items():
   for i,l in enumerate(s.splitlines()):
-   if (n=='draw.js' and (169<=i<=224 or 575<=i<=610) or any(t in l for t in ['endX=', 'function endX','function hopper','function plushBelt','function pavement','function bladeFinish','beltScroll','function floorEdge','function vista','function sceneArt','function bladeRadians'])):print('X',n,i,l[:300])
+   if (n=='funnel.js' and i<55 or n=='impact.js' and 56<=i<73 or n=='world.js' and 209<=i<=217 or n=='debris.js' and ('80' in l or '82' in l or 'hopper' in l) or 'hopperBodies(' in l):print('X',n,i,l[:300])
  return out
 
 def main(base_path,cfg_path,out_path):

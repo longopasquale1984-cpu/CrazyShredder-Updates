@@ -4,5 +4,6 @@
   "base_sha256": "7bef19ebf2d1895f49d727dcf89015126158a6acf9cf25cf93617311ac7ae3d1",
   "bridge": true,
   "phase": "prepare",
-  "notes": "Prova del modello standard con scocca integrata, nastro estensibile, mozzo centrale e denti orientati in senso orario."
+  "notes": "Prova del modello standard con scocca integrata, nastro estensibile, mozzo centrale e denti orientati in senso orario.",
+  "step": "Controlla il punto di scarico e il disegno della lama"
 }
