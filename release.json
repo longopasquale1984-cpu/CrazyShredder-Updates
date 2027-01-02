@@ -3,6 +3,7 @@
   "base_version": "1.8.26",
   "base_sha256": "321539aac42056cf5004746cde60035cd87c6b475a00419338e376dbf16f3fb2",
   "bridge": true,
-  "phase": "prepare",
-  "notes": "Store con anteprime animate del Diesel di recupero e dei 30 kit in ordine di bioma. Motore, braccio, lama, imbuto e nastro. Garage conservato."
+  "phase": "signed",
+  "notes": "Store con anteprime animate del Diesel di recupero e dei 30 kit in ordine di bioma. Motore, braccio, lama, imbuto e nastro. Garage conservato.",
+  "public_signature_b64": "RghlvD79BorItGGhWysDAbXcf3kUNgqZyxjBpanIcvY0OZ+/Zay8PBpjGMoGq2hmUj61NfuXDnI/RwCaO5PDu4ur9K77hY5g2vr81piOmsdtlL37p50XdJouIR0+IGNRXugh2B+E4ObTLlWj8DmMm8isFCN3adQ7E1tR3PbkqBbK7vWrNuttiZ8HAIZK35zIksLZmIJ+kiJf2X/j8wnakNuA1asBeBAyPoc3dV/33D5wYyCboLOfNRn2WuCPwJ/nBsBuXwIzcaPTd37GmNjhE7SN4zHxwdhhxbwBC/P96puKU6f9dTmnPUICzZxVMk5v6z/AdfOKVdWH704ZJULajR+i1novMD19uoCA0fvPa6qhHktUmeFIXBETiHSiFXchwxSGb4iEpDj8X5lquuWzKqtz94LFzP/se12oVM9X8T/eDJSCLXItEr5VCH0ENjIjS7jnLhjEFX4FPzWU5K0Ra8f4GlAWrZqjFI2faIqaGeDMiqOPjAuN4zPqxcrmSWCF1dHptP4cr36Fx5gfobqFLkw3JMoG7q72bn9WoAxgbyEb4sGgTPr2nCvKWsngQBUqZ2Qt9+Pe2/Qj4KamaRQYY6Sqot7zzHF3cOxdSbRLGNR8rvYDBqUFryNmAa3L8+MflBOsj69/t9v2MSO04kUymwptFNVkZuJCKnY7T0HS530="
 }
