@@ -1,9 +1,8 @@
 {
-  "version": "1.8.33",
-  "base_version": "1.8.32",
-  "base_sha256": "72099e636084e46fd1e3aafb747951f417fffb8535aedc0d14fa52230f02c1c7",
+  "version": "1.8.34",
+  "base_version": "1.8.33",
+  "base_sha256": "7bef19ebf2d1895f49d727dcf89015126158a6acf9cf25cf93617311ac7ae3d1",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store.",
-  "public_signature_b64": "W8wIA+pLeUHQljtPUCp6tw7kZnEf91RiJsanUJG8BnUyJeygBD9ocqs2o4B1bYaImHAScvvZUU4894r94LzGtkRbVAWfKmPqHhKzxbr/IqVHBcsnPlk3JDMfg8Pf1OuOvc+Vf1s2YDTwTmE5Rehl4yJtZ5vwC5g4N/u3XGO/rPibqRIeGKV2YYy2pHBnmiQY+ez4LJQ2Er+zN9RQozGFNoZtB5drA6p813IykzE3J8tBNGzecgsUhkUaFKGU6B9lVxLq0p/r+b9pfqHzxGZ2m5K4BBHLbfsYN2y+dEO8tiJ5e3nQFvnaHvVgnJvWBD2fzpN7o85gFBIj51wBjUexDuOuZ8q2pL5mrdg97BQXQRnM5cItsSUv90xWarOntbsboQze33znlVh63Rle6uhDtdhfKZYMwEK4aTBH30vH3xKvOuqAcEd7SYGotD0C52DUr2SU83EyGyiRYRK4xWou4hKcd/yRJ9EkSKNMycA5XOU58z1DpUfeZL2xzoxbFqXv3GVRf2aHuuS6+q5mB0eiGKV5VemsvWoWC4mvIjMcTVZUcnKOhTe3aBpZ2IcLPhiSy0HQZwyPsYH5deUIQ2AoXF4d/bhD/i8743Y/texGHoEf7OJaUCzQAchmVYs7BFh/Zb/ped6gDk6uAGm/ea96xLdrmuzCYpuoysAAjPXVmMo="
+  "phase": "prepare",
+  "notes": "Prova del modello standard con scocca integrata, nastro estensibile, mozzo centrale e denti orientati in senso orario."
 }
