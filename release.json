@@ -1,9 +1,8 @@
 {
-  "version": "1.8.24",
-  "base_version": "1.8.23",
-  "base_sha256": "cf62e27ac3e6565bcedcee00836e233161f91fb56602c656d5b5542bc4f0186a",
+  "version": "1.8.25",
+  "base_version": "1.8.24",
+  "base_sha256": "cd933272a9ba152d37bb482b13708eefb6983188e19a91bb61d1532facf1ef35",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Figure da demolire ingrandite del 20%, motore ridimensionato e imbuto rialzato. Ogni tappa ha il proprio percorso di 10 livelli e la barra delle tappe rimane visibile. Le figure non completate mostrano solo la sagoma.",
-  "public_signature_b64": "yGrEhW1YH7b8Gf4/+4r+kNaTkCC59+ASeqRzTR98+PCizV1UEgETwf0Lz36KqyzH5STsJXl5nyU9qkmVdx9c9oRzekuQh8wtE7J+M+DI4Ztz3nLntHG8V8w+hlq2PvOzf8L0RnA81aIiUAD82k+2bJ5/Je8GEnKou9IBaCnS/6vEUxCvcI+FCu1io7OxFBTW4EJpa5DW4+7FtrN/IbZEL3iyVBmw1JTSuNhjYTbWKkkj5e+6akc4OhdiRcWShinNUYF7UjwxemGzO2y4MlQ3uGDaQuhBFo/nG+tZDg7AgFLa4VdNjpVug98SpYlsaGtUGhguLiacXwfDwy816iJf7jwVRv+e0TCmXfGaoCMSiDyFb3bpQ34zNU+UUMWApHF28E3tk1n6T+FMqEmbWNlDafuWSEiCIFeW+Dcz+5LcuiBMNv0D7rtDnGTlD3MBphLyLpUA6dwDH1jRxk0dOaaq+yq3zsoQy0z3KdQ28F2rCPhbfD3YWVsNj2nuBsm6CCus1kq1BAqvk3TSFbHeGEVIQvqjDciJ9Rr2qQyBFB1EGlVnhnj7IVTr6TJA8DROQUmR8/0+FcObrj1opaNSjq7qPrTdF2IpBlq3A1qvdGJ7tDJ4LM3jOtej0wgNjhTm61EIiSVEfNvsVByMKhCqjODn9/xIKcU0Jl2iIEpl8/J1TYg="
+  "phase": "prepare",
+  "notes": "Tutti i 1000 livelli: bersagli più grandi, motori e aiutanti più piccoli, comandi compatti. Nomi delle tappe nella mappa."
 }
