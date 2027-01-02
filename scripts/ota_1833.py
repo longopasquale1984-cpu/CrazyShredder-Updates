@@ -23,8 +23,6 @@ def assets(base):
  def put(n,s):out['assets/'+n]=enc(s.encode());js[n]=s
  s=js['store.js']
  lab=s[s.index('let labBackup'):s.index('function linkSize')].replace('210 modelli e ','')
- maps=s[s.index('// Display catalog'):s.index('// Fixed-length two-link')]
- print('MAP',len(maps.splitlines()),maps[-85:])
  put('store.js',(DIR.parent/'base33.js').read_text()+'\n'+lab)
  put('workshop.js',(DIR.parent/'art33.js').read_text())
  r=js['rewards.js']
