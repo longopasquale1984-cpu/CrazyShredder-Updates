@@ -5,5 +5,5 @@
   "bridge": true,
   "phase": "prepare",
   "notes": "Prova del modello standard con scocca integrata, nastro estensibile, mozzo centrale e denti orientati in senso orario.",
-  "step": "Prova telaio, denti orari, perno centrale e nastro estensibile"
+  "step": "Correggi separatore JavaScript e verifica le tre configurazioni"
 }

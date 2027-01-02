@@ -25,7 +25,6 @@ def assets(base):
  d=change(d,"floor:H-55*zoom-3","floor:H-109*zoom-3")
  d=change(d,"pavement(floor-camY,Z);","pavement(floor-camY+54*Z,Z);")
  d=change(d,"y+28*z","y-8*z")
- d=change(d,"function motorSpace(){","function motorSpace(){")
  d=change(d,"c.save();c.translate(45,0);c.scale(.76,.76);","c.save();c.translate(12,0);c.scale(.76,.76);")
  d=d[:d.index(" c.save();c.scale(1,.8);",d.index("function machine()"))]+""" shell34(endX());c.lineCap='round';
  line(22,-29,54,-55,16,'#572e1f');line(22,-29,54,-55,13,'#ed770e');line(23,-34,53,-58,2,'#ffd77c');
@@ -34,7 +33,7 @@ def assets(base):
  """+d[d.index("if(mode==='game'&&g.penguin?.crossing)",d.index("function machine()")):]
  d=change(d,'r*1.04);c.restore();bladeSteam();','r*1.04);c.restore();axle34();bladeSteam();')
  d=change(d,'drawDebris();if(hose)drawTurbine(hose.m);motorSpace();','drawDebris();lip34();if(hose)drawTurbine(hose.m);motorSpace();')
- put('draw.js',d+'\\n'+(DIR.parent/'shell34.js').read_text())
+ put('draw.js',d+'\n'+(DIR.parent/'shell34.js').read_text())
  put('workshop.js',(DIR.parent/'art34.js').read_text())
  out['AndroidManifest.xml']=enc(manifest)
  import subprocess,tempfile
