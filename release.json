@@ -1,9 +1,9 @@
 {
-  "version": "1.8.34",
-  "base_version": "1.8.33",
-  "base_sha256": "7bef19ebf2d1895f49d727dcf89015126158a6acf9cf25cf93617311ac7ae3d1",
+  "version": "1.8.35",
+  "base_version": "1.8.34",
+  "base_sha256": "cc2c62c19cc58cf105c72644d7db8c90b25c60b16448244af53ec55eb9f892a3",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Prova del modello standard con scocca integrata, nastro estensibile, mozzo centrale e denti orientati in senso orario.",
-  "public_signature_b64": "WITAqd6ATTNlBsvjpf9qCz8492KcT+gHck5l1RWO5QJR+pHB4eH4/w7JN/Osrc+yDKyB2LQbnbm4KvIgVYPMUBurLzjlUXnpEP67F6mxtCa9rXId60n5GYbFilmPZsi59CsBNpD47ja9+gN7v3knyx++l1v9ykKQENBGpcBir+vcd3WPjNdGDS5DT120u4pbkBxxq3ElpgHvnun8XPRKC+CW+5hFNFSaODQ4kMQSXyeeBgxRWHoYRBVlqiP2MFGsn7gs1Kyt/JmAJsd315StEeqxPq/IRt6iP9JgDACbVSiRgOIV4sM2964KgkQh43gzP8eFMlUrpQKfvFm1KH1tdbKmpCUcIbTJvFDsBMAYYmGsLlgKiwFn/Fdezkn6RVyVnoMoSByea8Fo7I8JOCc3Urnkiih1MUumalmdc2iwM7SzLLcw8vUHOUeuST0yLFQGZ7db60LKBCrFBlPoLT5SAKvm4jGdHy6OT1Nue5HIt+bkNiDngyqJ1AqljDPq8obI4/7VVgsvoaJgIB+IKgSW/DDdaOr/hz9OqTrZYYB8oMVgGmI7JrscHQvZg9zNTK8Tb1z/QBm5KxCfI1287qSASim5DJYkVId6qCgTzCOXLUKQxG5t1l5eFw2/DQVhA/WLbC3yUI2o9qR7JKajsHpZNNSkXkWD96YEY2XE7gxyBUg="
+  "phase": "prepare",
+  "notes": "Nastro a filo del terreno, detriti nascosti all’ingresso nell’imbuto e bombardamento di Tarzan alleggerito.",
+  "step": "Verifica impatti di Tarzan e raccolta dei detriti"
 }
