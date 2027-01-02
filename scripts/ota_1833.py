@@ -21,8 +21,8 @@ def assets(base):
  import re
  for n,s in js.items():
   for i,l in enumerate(s.splitlines()):
-   if (n=='rewards.js' and i<70 or n=='store.js' and 110<=i<=143 or n=='draw.js' and 98<=i<=145 or re.search(r'prepareReach|resetArm|\.link|\barm=|rigRail26|showroom27|Diesel 01|dieselTest|primeGear|sawSprite|material\(|slots\[|engineId|armId|S.blade|starPower|stars=|testGear|shopTab|function vents|armCap|caps=|function extraLoad',l)):
-    print('X',n,i,l[:480])
+   if (n=='comics.js' and i<95 or n=='rewards.js' and 74<=i<=118 or n=='gauge.js' and 165<=i<=173 or n=='workshop.js' and re.match('^(function|const|let)',l) or re.search(r'exclusive|shard|rigLamp26|motorUnit|fanLayers|lathe[(]|icon[(]|showroom27|sprite[(]current|storeView|fitArm|stock[(]|minLinks|function safeStart',l)):
+    print('X',n,i,l[:450])
  return {'AndroidManifest.xml':enc(manifest)}
 
 def main(base_path,cfg_path,out_path):
