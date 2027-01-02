@@ -5,5 +5,5 @@
   "bridge": true,
   "phase": "prepare",
   "notes": "Nuovo modello standard. Rimossi i precedenti modelli di motore, braccio e lama dal gioco e dallo store.",
-  "step": "Verifica riferimenti dei componenti standard"
+  "step": "Verifica portata, equipaggiamento e avvio"
 }
