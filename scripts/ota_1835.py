@@ -28,8 +28,8 @@ def assets(base):
  put('draw.js',d)
  b=js['debris.js']
  b=change(b,"function drawDebris(){","""function drawDebris(){
- c.save();c.beginPath();c.rect(-5000,-5000,10000,5008);c.clip();""")
- b=change(b,"  if(p.supply||p.chest)continue;\n  const s=chipSpan(p),h=s*.5;","  if(p.supply||p.chest||p.y>=8)continue;\n  const s=chipSpan(p),h=s*.5;")
+ c.save();c.beginPath();c.rect(-5000,-5000,10000,10000);c.rect(0,8,intake,throat+24);c.clip('evenodd');""")
+ b=change(b,"  if(p.supply||p.chest)continue;\n  const s=chipSpan(p),h=s*.5;","  if(p.supply||p.chest||(p.y>=8&&p.x>=0&&p.x<intake))continue;\n  const s=chipSpan(p),h=s*.5;")
  b=change(b,"p.x-h,p.y-h,s,s)\n }\n}","p.x-h,p.y-h,s,s)\n }\n c.restore()\n}")
  put('debris.js',b)
  f=change(js['funnel.js'],"p.hit=true;burst(p.x,p.y,38)","p.hit=true;if(savActive())coconut35(p);else burst(p.x,p.y,38)")
@@ -66,6 +66,8 @@ def assets(base):
  if(Math.abs(z.floor-(H-64*z.zoom-3))>.01)throw Error('floor');
  const saveDrops=g.drops;g.drops=[{x:45,y:18,units:1}];let calls=0;const image=c.drawImage;c.drawImage=()=>calls++;drawDebris();c.drawImage=image;g.drops=saveDrops;
  if(calls)throw Error('hopper');
+ g.drops=[{x:45,y:0,units:1,t:0,angle:0,color:'#ffaa00'}];c.drawImage=()=>calls++;drawDebris();c.drawImage=image;g.drops=saveDrops;
+ if(calls!==1)throw Error('entry');
  document.documentElement.dataset.result='passed-game';
  mode='intro';
  }catch(e){document.documentElement.dataset.failtest=e.stack.slice(0,200)}},2200)
