@@ -4,5 +4,6 @@
   "base_sha256": "830a1c391a30cb829f3438ee46fbe900498195ad83360405896836e2db2e9b2d",
   "bridge": true,
   "phase": "prepare",
-  "notes": "Scocca al bordo inferiore dello schermo, figura e superficie del nastro a filo del terreno."
+  "notes": "Scocca al bordo inferiore dello schermo, figura e superficie del nastro a filo del terreno.",
+  "step": "layout"
 }
