@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.8.30: straight world road and aligned stage and level paths. Retain the 1.8.29 native APK."""
+"""1.8.30: equippable Diesel 01. Retain the 1.8.29 native APK."""
 import base64,hashlib,io,json,struct,sys,zipfile,zlib
 from pathlib import Path
 from ota_1817 import existing_cert_pub,block,digest_of,rebuild
@@ -27,7 +27,7 @@ def assets(base):
  store+='\n'+(DIR.parent/'drive30.js').read_text()
  d=change(d,'function machine(){','function machine(){if(dieselDrive30())return;')
  d=change(d,' const n=arm.length-1,L=linkSize(),dx=g.x-54',' if(S.diesel30&&dieselSolve30())return;\n const n=arm.length-1,L=linkSize(),dx=g.x-54')
- return {'assets/draw.js':enc(d.encode()),'assets/store.js':enc(store.encode()),'assets/places.js':enc(places.encode()),'AndroidManifest.xml':enc(manifest)}
+ return {'assets/draw.js':enc(d.encode()),'assets/store.js':enc(store.encode()),'AndroidManifest.xml':enc(manifest)}
 
 def main(base_path,cfg_path,out_path):
  base=Path(base_path).read_bytes();cfg=json.loads(Path(cfg_path).read_text())
