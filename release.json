@@ -1,9 +1,8 @@
 {
-  "version": "1.8.26",
-  "base_version": "1.8.25",
-  "base_sha256": "3fa20e83dfe0663b87572c76ec4f13ddf9d6a24ac66595520bcdd69c7ef3d9bf",
+  "version": "1.8.27",
+  "base_version": "1.8.26",
+  "base_sha256": "321539aac42056cf5004746cde60035cd87c6b475a00419338e376dbf16f3fb2",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Lampeggianti integrati a tre colori, bracci personalizzati e lame con cinque profili di taglio. Prima macchina vintage.",
-  "public_signature_b64": "EYWT+CBho0KCPA3UoTYBx1dbDjNySK0qGe6uY69pf7D2M2S50xND52gHw8JZt5Z/QZOnTX6Z2hIUO31MMTCM+3IKDWkldL1p3Wsn98BLJiGeIN94A5K3x2N6M+DTrMM4vsVmmmrkEiqxEwSeHOz4d+AMKhkhRoBZuBCtswrm8mo+V9eMDKaUb9y9zQ0Bj3KWQjCqkAdVCXUK8PE3jejge1ugw+KBJR8Ar9bgo350sX49n9LBkZNdxF1QP1tHhh9FQVAJqICkto0M5sAvkS+9vJGll1NMOaqzc7PJ30g0EN9Nq4c99C1W+Uu9PolvGCRwxO6ppTgmXgEISX89oF30qDxjKrgVzbcEjcFtkLL2eYOMnevCXCdeLabRW8sghy2lZWM+TAFLOf65nWPOTWFaQDDhtiS1LJaThs+iFrsriIJreu4rUWpFHykQ6l3A+R4oG3FB4y6IHoDAkS6R2NbR/MvK9D79vgooiGhKG+DRd5R3o1S6aPRrrWIoq2M585O099cKxMBYhySWU+8wHxmMTX6PhNJBIxhAg8VXI4AXt0rzn3kAnI63cqA0ARdp7yXBCH4kyEb3b9jqbtAZQUFN58bt8wh5G28Npz5MmeKXvybgi12RtzleWHNK67f4DZ5F0bEbH+MOlKp9buwhZxl4ZGVpmc2nUxMQ5zqbIWB83ds="
+  "phase": "prepare",
+  "notes": "Store con anteprime animate del Diesel di recupero e dei 30 kit in ordine di bioma. Motore, braccio, lama, imbuto e nastro. Garage conservato."
 }
