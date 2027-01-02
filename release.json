@@ -1,9 +1,8 @@
 {
-  "version": "1.8.29",
-  "base_version": "1.8.28",
-  "base_sha256": "84654e8ad43a06f54ccb0b285c33f66df171460cb9557be33643b8d912b57dd7",
+  "version": "1.8.30",
+  "base_version": "1.8.29",
+  "base_sha256": "f9c0d843ae2a4c3c464434483993b6e64ccca94c2fa30737ee4e28efeec0bbb8",
   "bridge": true,
-  "phase": "signed",
-  "notes": "Store dedicato al solo Diesel 01. Scorri lateralmente o tocca i tasti in alto per vedere i cinque componenti. Prova Diesel disponibile.",
-  "public_signature_b64": "Z//fmiztgeYma+PtubZAftEqxaN29S7963rjtRwrDYwqebqKvRMFQEVNJMQlWEbq4GwKY2/IrBUaoHn+FxA4UIDn6Dmzu3oKHW7Ik9G4eHq+5bKQXOQJfI0/5xY7JmgJQ/F5qdLCMzTWnmsLsYY7eEWmg3BPQV+LwkIdlbsOFn8smOzdjhQoXnqfyPxWxi23H3w0LtnLugQ+7sbPDj/RJ6W/k3h9ESltPAIXq+vMGjH7LG9MGVubDt1vcVP+P4+yTnoFfPLxSCxnwWBH+4hZyGM794r24Jh0FF4xOjYcIPAPwNbI7cZCNVvNWNCdUbGy2zyS5qXXi29wzY4MMoueQ0bRzBEi+dUs6WHWuDFsZ9DgAkNfVvRW9/CPtiSxanJqc8pTELdP052D4n28ql8knFDcnKPqWWNhaaDCi3g1WFys0VtVdU2loOQJXAuLDMiQ2rvSMBVtb/2Dihc6AZWRyTnuUKi/ZMMqn2uRXpW929w5U0g7uSXDddHM+Boke1CLQiBNe+saTWXGpnyV6/qawuSYHqJQyxvmVJWzAn7i7GP7b4zh0IlDkH2vNaSaSTIhxza6IKxF1KfNEcGbC4xjP5X9HcPqRx/TEyM6Xq560VjWQ+UXg00KSTufCz5JeuMYtGLTQr+rOdvM9FfBY+Z4wVrMkZ+kqoObg1UyjOGZujk="
+  "phase": "prepare",
+  "notes": "Diesel 01: motore, imbuto e nastro in una base unica. Segmenti rigidi, lama dentata e scarico dei detriti nella bocca superiore."
 }

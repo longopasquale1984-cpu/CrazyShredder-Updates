@@ -20,8 +20,8 @@ jobs:
             base=$(jq -er .base_version release.json)
             mkdir -p base
             gh release download "v$base" --repo "$GITHUB_REPOSITORY" --pattern CrazyShredder.apk --dir base
-            if [[ "$(jq -er .version release.json)" == "1.8.29" ]]; then
-              python3 scripts/ota_1829.py base/CrazyShredder.apk release.json CrazyShredder.apk
+            if [[ "$(jq -er .version release.json)" == "1.8.30" ]]; then
+              python3 scripts/ota_1830.py base/CrazyShredder.apk release.json CrazyShredder.apk
             elif [[ "$(jq -er .version release.json)" == "1.8.23" ]]; then
               python3 scripts/ota_1823.py base/CrazyShredder.apk release.json CrazyShredder.apk
             elif [[ "$(jq -er .version release.json)" == "1.8.22" ]]; then
