@@ -31,7 +31,7 @@ def assets(base):
  assert len(db['biomeNames'])==30 and len(db['stageBiome'])==len(db['stageNames'])==100
  data=dict(atlas=picture('atlas.webp'),truck=picture('truck.webp'),names=names,
            css=(LINEAR/'tour.css').read_text(encoding='utf-8'))
- bridge=(DIR/'android.js').read_text(encoding='utf-8')
+ bridge=(LINEAR/'android.js').read_text(encoding='utf-8')
  assert bridge.count('/*DATA*/null')==1
  ui+='\n;(function(){\n'+(LINEAR/'tour.js').read_text(encoding='utf-8')+'\n'
  ui+=bridge.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':')))+'\n})();\n'

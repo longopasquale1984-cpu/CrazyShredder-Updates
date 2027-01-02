@@ -184,7 +184,7 @@ function createTour(host,C,api,assets) {
   const world=screen==='world';
   inside.hidden=world;map.hidden=!world;
   controls();
-  if(world){inside.replaceChildren();worldResize()}
+  if(world){if(artObserver)artObserver.disconnect();inside.replaceChildren();worldResize()}
   else showPath();
  }
  function goWorld(id,center=false){
@@ -200,7 +200,7 @@ function createTour(host,C,api,assets) {
  }
  function back(){
   if(activeDialog){hideBox();return}
-  if(screen==='levels')return goBiome(b);
+  if(screen==='levels'){screen='biome';render();inside.querySelector('.journey')?.centerCard(first);return}
   if(screen==='biome')return goWorld(b,!viewReady);
   if(!api.demo){destroy();api.home()}
   else focusWorld(area(api.now));
@@ -219,70 +219,105 @@ function createTour(host,C,api,assets) {
   }
   travelFrame=requestAnimationFrame(frame);
  }
- function showPath(){
+ function artImage(n,cls=''){
+  return '<span class="artFrame '+cls+'"><img class="figure" data-art="'+n+'" loading="lazy" decoding="async" alt="" draggable="false"></span>';
+ }
+ let artObserver=null;
+ function revealImages(root){
+  if(artObserver)artObserver.disconnect();
+  const fill=el=>{
+   if(el.dataset.loaded)return;
+   el.dataset.loaded='1';
+   assets.figure(+el.dataset.art,src=>{if(el.isConnected&&src)el.src=src});
+  };
+  if(typeof IntersectionObserver==='function'){
+   artObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){artObserver.unobserve(entry.target);fill(entry.target)}
+   },{root:null,rootMargin:'180px'});
+   root.querySelectorAll('img[data-art]').forEach(el=>artObserver.observe(el));
+  }else root.querySelectorAll('img[data-art]').forEach(fill);
+ }
+ function showPath(center){
   const levels=screen==='levels',w=inside.clientWidth,h=inside.clientHeight;
   if(!w||!h)return;
-  const vertical=h>w, a=levels?first:start(b), n=levels?10:(end(b)-a+1)/10;
-  const step=levels?1:10;
-  const current=api.now>=a&&api.now<a+n*step?Math.floor((api.now-a)/step):-1;
-  const pitch=(vertical?h:w)/n;
-  const diameter=clamp(Math.min(pitch*(levels?.715:.51),vertical?w*.171:h*.212),30,78);
-  const line=vertical?Math.round(w*.305):Math.round(h*(levels?.625:.495));
-  const pts=Array.from({length:n},(_,i)=>vertical?[line,pitch*(i+.5)]:[pitch*(i+.5),line]);
-  const d='M'+pts[0].join(' ')+' L'+pts[n-1].join(' ');
-  const rigWidth=vertical?Math.min(w*.215,levels?pitch*1.52:125):Math.min(h*.36,w*.18,150);
+  const vertical=h>w,a=levels?first:start(b),last=levels?first+9:end(b),n=last-a+1;
+  let focus=clamp(center??api.now,a,last);
+  const completed=Array.from({length:n},(_,i)=>a+i).filter(i=>api.done(i)).length;
   inside.classList.toggle('levels',levels);
   inside.classList.toggle('vertical',vertical);
   inside.style.backgroundImage='url("'+assets.place(C.biomeScenes[b-1])+'")';
-  inside.style.setProperty('--size',diameter+'px');
-  inside.style.setProperty('--rig',rigWidth+'px');
-  inside.style.setProperty('--textwidth',Math.min(vertical?w-line-diameter*.5-25:pitch-7,250)+'px');
-  let html=`<svg class="roads" viewBox="0 0 ${w} ${h}" aria-hidden="true">${warmRoad(d,clamp(Math.min(w,h)*.058,16,30))}<path id="trail" d="${d}" stroke="transparent"/></svg>`;
-  for(let i=0;i<n;i++){
-   const num=a+i*step,state=states(num,num+step-1);
-   const name=levels?assets.names[num-1]:C.stageNames[stageIndex(num)];
-   const txt=levels?'Livello '+num:'Tappa '+(i+1);
-   const tag=levels?(vertical?`<span class="caption">${safe(name)}</span>`:''):`<span class="caption">${safe(name)}<small>Liv. ${num}–${num+9}</small></span>`;
-   html+=`<button type="button" data-${levels?'level':'stage'}="${num}" class="pin ${state}" style="${pos(pts[i])}" aria-label="${txt} · ${safe(name)}${state==='locked'?', bloccato':''}"><span class="stone">${levels?num:i+1}${status(state)}</span>${tag}</button>`;
+  const stages=[];
+  if(!levels)for(let k=a;k<=last;k+=10){
+   const count=Array.from({length:10},(_,i)=>k+i).filter(i=>api.done(i)).length;
+   stages.push('<button data-stage="'+k+'" class="stageJump '+states(k,k+9)+'" title="'+safe(C.stageNames[stageIndex(k)])+'" aria-label="Tappa '+(1+(k-a)/10)+' · '+safe(C.stageNames[stageIndex(k)])+'"><b>'+ (1+(k-a)/10)+'</b><span>'+k+'–'+(k+9)+'</span><small>'+count+'/10</small></button>');
   }
-  inside.innerHTML=html+(current>=0||api.demo?truck():'');
-  const rig=inside.querySelector('.truck'),trail=$('#trail');
-  if(!rig)return;
-  // Leave the entire tap target clear and align the truck with the straight route.
-  const pad=rigWidth*.51+3;
-  const park=(u,v,rev=false)=>setTruck(rig,vertical?line*.395:clamp(u,pad,w-pad),vertical?v+rigWidth*.31:v-diameter*.53-5,rev);
-  const rest=()=>{rig.hidden=current<0;if(current>=0)park(...pts[current])};
-  function ride(from,to,time,endRide){
-   rig.hidden=false;
-   if(reduced){park(...pts[to]);endRide();return}
-   const id=generation,then=performance.now(),length=trail.getTotalLength();
-   rig.classList.add('driving');
-   function frame(t){
-    if(id!==generation||!host.isConnected)return;
-    const f=clamp((t-then)/time,0,1),k=f*f*(3-2*f);
-    const p=trail.getPointAtLength(length*(from+k*(to-from))/(n-1));
-    park(p.x,p.y,!vertical&&from>to);
-    if(f<1)travelFrame=requestAnimationFrame(frame);
-    else{rig.classList.remove('driving');endRide()}
-   }
-   travelFrame=requestAnimationFrame(frame);
+  let html='<div class="journeyHead">'+(levels?'<b>'+completed+'/10 completati</b>':stages.join(''))+'<span class="journeyCount">'+completed+'/'+n+' <span>completati</span></span></div><div class="journey" tabindex="0" aria-label="Percorso lineare: '+n+' demolizioni"><div class="journeyTrack">';
+  // Give each demolition a proper preview and its own position on the road.
+  for(let num=a;num<=last;num++){
+   const name=assets.names[num-1],state=states(num,num),done=api.done(num);
+   const chapter=stageIndex(num)+1;
+   const milestone= !levels&&(num-a)%10===0?'<span class="milestone">TAPPA '+(1+(num-a)/10)+'</span>':'';
+   html+='<button type="button" class="levelcard '+state+(done?' completed':' unfinished')+'" data-level="'+num+'" aria-label="Livello '+num+' · '+safe(name)+(state==='locked'?', bloccato':done?', completato':'')+'">'+
+   milestone+artImage(num,'')+'<span class="number"><span>'+num+'</span>'+status(state)+'</span>'+
+   '<span class="figureName">'+safe(name)+'</span>'+(num===api.now?'<span class="currentTruck">'+truck()+'</span>':'')+'</button>';
   }
-  rest();
-  if(current>0)ride(current-1,current,580,rest);
-  rig.preview=to=>ride(to===0?n-1:0,to,Math.max(900,(to||n-1)*280),()=>{slideTimer=setTimeout(rest,750)});
+  html+='</div></div><div class="journeyFoot">'+icon('journeyPrev','Torna indietro','back')+'<input type="range" min="0" max="1000" value="0" step="1" aria-label="Scorri i livelli">'+icon('journeyNext','Avanza','back')+'</div>';
+  if(artObserver)artObserver.disconnect();
+  inside.innerHTML=html;
+  const sc=inside.querySelector('.journey'),track=sc.firstElementChild,slider=inside.querySelector('input');
+  const prev=inside.querySelector('[data-op=journeyPrev]'),next=inside.querySelector('[data-op=journeyNext]');
+  const max=()=>vertical?sc.scrollHeight-sc.clientHeight:sc.scrollWidth-sc.clientWidth;
+  const offset=()=>vertical?sc.scrollTop:sc.scrollLeft;
+  const place=(val,smooth=false)=>sc.scrollTo({left:vertical?0:val,top:vertical?val:0,behavior:smooth&&!reduced?'smooth':'instant'});
+  const sync=()=>{
+   const range=max(),x=offset(),v=range>0?Math.round(1000*x/range):0;
+   slider.value=clamp(v,0,1000);slider.style.setProperty('--progress',v/10+'%');
+   prev.disabled=x<1;next.disabled=x>=range-1;
+  };
+  const at=num=>inside.querySelector('[data-level="'+num+'"]');
+  const centerCard=(num,smooth=false)=>{
+   const el=at(num);
+   if(!el)return;
+   // Show one neighbor where possible.
+   const point=vertical?el.offsetTop:el.offsetLeft,span=vertical?el.offsetHeight:el.offsetWidth;
+   place(clamp(point-(vertical?sc.clientHeight:sc.clientWidth)/2+span/2,0,max()),smooth);
+  };
+  sc.slide=(dir)=>place(clamp(offset()+dir*(vertical?sc.clientHeight:sc.clientWidth)*.88,0,max()),true);
+  sc.centerCard=centerCard;
+  sc.addEventListener('scroll',sync,{passive:true});
+  slider.addEventListener('input',()=>place(max()*slider.valueAsNumber/1000));
+  if(!vertical)sc.addEventListener('wheel',e=>{
+   if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();sc.scrollLeft+=e.deltaY*(e.deltaMode===1?22:1)}
+  },{passive:false});
+  // Mouse drag also works with the native swipeable track.
+  let drag=null;
+  sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)drag={id:e.pointerId,x:vertical?e.clientY:e.clientX,offset:offset(),moved:false}});
+  sc.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId||e.buttons!==1)return;
+   let dx=drag.x-(vertical?e.clientY:e.clientX);
+   if(Math.abs(dx)>7)drag.moved=true;
+   if(drag.moved){sc.setPointerCapture(e.pointerId);place(drag.offset+dx);e.preventDefault()}
+  });
+  const dragEnd=e=>{if(drag?.moved){disabledClick=true;setTimeout(()=>disabledClick=false,0)}drag=null};
+  sc.addEventListener('pointerup',dragEnd);sc.addEventListener('pointercancel',dragEnd);
+  centerCard(focus);sync();revealImages(inside);
  }
+ function detailArtwork(root,n){
+  const im=root.querySelector('img[data-art]');
+  if(im)assets.figure(n,src=>{if(im.isConnected&&src)im.src=src});
+ }
+
  function levelDetail(n){
-  if(screen!=='levels'||n<first||n>=first+10)return;
+  if(screen==='world'||n<(screen==='levels'?first:start(b))||n>(screen==='levels'?first+9:end(b)))return;
   level=n;
   const state=states(n,n),locked=state==='locked',canPlay=!locked&&api.mayPlay(n);
   const reason=locked?'Completa il livello '+(n-1)+' per sbloccarlo.':api.demo?'Anteprima della mappa. I progressi del gioco restano invariati.':canPlay?(api.isResume(n)?'Ritrovi la partita in corso.':C.biomeNames[b-1]):'Termina la partita in corso per cambiare livello.';
-  const action=api.demo?'<button class="play" data-op="drive">Prova il percorso</button>':canPlay?`<button class="play" data-op="play">${api.isResume(n)?'Riprendi':api.done(n)?'Rigioca':'Gioca'}</button>`:'<button class="play" data-op="close">Torna al percorso</button>';
-  box(`<div class="medal">${status(state)||icons.flag}</div><small>LIVELLO ${n} · ${locked?'BLOCCATO':api.done(n)?'COMPLETATO':'DISPONIBILE'}</small><h2>${safe(assets.names[n-1])}</h2><p>${safe(reason)}</p>${action}`,'detail');
+  const action=api.demo?'<button class="play" data-op="drive">Mostra sul percorso</button>':canPlay?`<button class="play" data-op="play">${api.isResume(n)?'Riprendi':api.done(n)?'Rigioca':'Gioca'}</button>`:'<button class="play" data-op="close">Torna al percorso</button>';
+  box(`<div class="medal">${status(state)||icons.flag}</div>${artImage(n,api.done(n)?'':'darkArt')}<small>LIVELLO ${n} · ${locked?'BLOCCATO':api.done(n)?'COMPLETATO':'DISPONIBILE'}</small><h2>${safe(assets.names[n-1])}</h2><p>${safe(reason)}</p>${action}`,'detail');detailArtwork(shade,n);
  }
  function drivePreview(){
-  if(!api.demo||screen!=='levels')return;
-  hideBox();halt();
-  inside.querySelector('.truck').preview(level-first);
+  if(!api.demo||screen==='world')return;
+  hideBox();inside.querySelector('.journey')?.centerCard(level,true);
  }
  // Horizontal motion only. A second pointer zooms around the midpoint.
  const xy=e=>[e.clientX,e.clientY];
@@ -372,7 +407,9 @@ function createTour(host,C,api,assets) {
    case 'prev':return slide(-1);
    case 'next':return slide(1);
    case 'list':return index();
-   case 'current':goWorld(area(api.now),true);return goStage(api.now);
+   case 'current':goWorld(area(api.now),true);return goBiome(area(api.now));
+   case 'journeyPrev':return inside.querySelector('.journey')?.slide(-1);
+   case 'journeyNext':return inside.querySelector('.journey')?.slide(1);
    case 'drive':return drivePreview();
    case 'play':
     if(activeDialog==='detail'&&level<=api.open&&api.mayPlay(level)&&!api.demo)api.play(level);
@@ -394,11 +431,16 @@ function createTour(host,C,api,assets) {
   cancelAnimationFrame(resized);
   resized=requestAnimationFrame(()=>{
    if(!host.isConnected||destroyed)return;
-   halt();if(screen==='world')worldResize();else showPath();
+   halt();if(screen==='world')worldResize();else{
+    const viewport=inside.querySelector('.journey'),cards=Array.from(inside.querySelectorAll('.levelcard'));
+    const rect=viewport?.getBoundingClientRect();
+    const before=rect&&cards.find(c=>{const r=c.getBoundingClientRect();return r.right>=rect.left&&r.bottom>=rect.top&&r.left<=rect.right&&r.top<=rect.bottom});
+    showPath(before?+before.dataset.level:undefined);
+   }
   });
  }
  function destroy(){
-  if(destroyed)return;destroyed=true;
+  if(destroyed)return;destroyed=true;if(artObserver)artObserver.disconnect();
   halt();cancelAnimationFrame(resized);window.removeEventListener('resize',resize);
   window.removeEventListener('keydown',keydown);
  }

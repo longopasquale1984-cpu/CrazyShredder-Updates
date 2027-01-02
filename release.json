@@ -4,5 +4,5 @@
   "base_sha256": "323e788e971e915acd8499b43a1354c26caf19dac80feb9033819381cbb361c8",
   "bridge": true,
   "phase": "prepare",
-  "notes": "Mappa lineare con i 30 biomi collegati da un’unica strada orizzontale, dalla Savana africana allo Spazio. Scorri con il dito o usa il cursore per spostarti rapidamente. Il camioncino indica la tua posizione. Le 100 tappe e i 1.000 livelli sono disposti in ordine su percorsi dritti, visibili anche quando sono bloccati. Restano invariati i salvataggi e le regole di sblocco."
+  "notes": "Mappa del mondo lineare con 30 biomi collegati. Ogni bioma ha una strada scorrevole con tutte le demolizioni in ordine, anteprime delle immagini originali, oscuramento dei livelli non completati, cornice luminosa sul livello attuale e lucchetto sui livelli da sbloccare. Le 100 tappe restano accessibili dalla barra superiore. Tocca una figura per vedere il dettaglio e iniziare la partita quando disponibile. Salvataggi e progressione invariati."
 }
